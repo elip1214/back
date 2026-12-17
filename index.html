@@ -90,10 +90,18 @@
 
   .title { padding-top: 22px; }
   .title h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
-  .title .sub { font-size: 18px; color: var(--text-2); margin-top: 12px; line-height: 1.4; }
-  .title .note { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .letter { margin-top: 16px; color: var(--text-2); font-size: 17px; line-height: 1.5; }
+  .letter p { text-wrap: pretty; }
+  .letter p + p, .letter h2 + p, .letter p + h2, .letter ol { margin-top: 12px; }
+  .letter p + h2, .letter ol + h2 { margin-top: 24px; }
+  .letter h2 { font-family: var(--font); font-size: 15px; font-weight: 650; letter-spacing: 0; line-height: 1.4; color: var(--text); margin-bottom: 0; }
+  .letter ol { list-style: none; padding: 0; margin-bottom: 0; }
+  .letter li { display: grid; grid-template-columns: 22px 1fr; }
+  .letter li + li { margin-top: 4px; }
+  .letter .mark { font-weight: 700; }
+  .letter .see { margin-top: 24px; color: var(--text); font-weight: 600; }
 
-  .intro { color: var(--text-2); margin-bottom: 22px; text-wrap: pretty; }
+  h2 + .trip { margin-top: 18px; }
 
   .panel {
     background: var(--panel);
@@ -238,13 +246,21 @@
 
   <section class="title">
     <h1>Eli's Bachelor Party</h1>
-    <p class="sub">Two options for the bachelor party, help me choose.</p>
-    <p class="note">Vote at the end.</p>
+    <div class="letter">
+      <p>Absolutely stoked and can’t wait to celebrate with you all at my bachelor party. I am sending this out to help decide on weekend and location. Not a democratic process, ultimately I’ll just pick based on the answers. Tried to give you a sense of what the weekend would look like with the two different options below.</p>
+      <h2>The weekends:</h2>
+      <p>The potential weekends are June&nbsp;3–6, June&nbsp;10–13, July&nbsp;2–5. I’ll be going out for 3&nbsp;nights, and since the 4th of July holiday is observed on Monday, that weekend would be Fri–Mon, vs Thu–Sun for the others.</p>
+      <h2>The places:</h2>
+      <ol>
+        <li><span class="mark bourbon">a.</span><span>Kentucky for Bourbon trail tour</span></li>
+        <li><span class="mark mountains">b.</span><span>New Hampshire for northeast mountains</span></li>
+      </ol>
+      <p class="see">See a preview of the two below</p>
+    </div>
   </section>
 
   <section>
     <h2>The two trips</h2>
-    <p class="intro">June weekends run Thursday to Sunday. Thursday is optional: come early for a longer trip, or arrive Friday, when most activities start. July 4th weekend runs Friday to Monday.</p>
 
     <article class="panel trip trip-bourbon">
       <div class="trip-head">
