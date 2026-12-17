@@ -62,7 +62,7 @@
     background: var(--bg);
   }
   .hero-sticky canvas, .hero-sticky img {
-    display: block; width: 100%; height: 100%; object-fit: cover;
+    display: block; width: 100%; height: 100%; object-fit: contain;
   }
   .scroll-hint {
     position: absolute; left: 0; right: 0; bottom: 24px;
@@ -79,7 +79,8 @@
   }
   .scroll-hint.hidden { opacity: 0; }
   .reduced .hero-scroll { height: auto; }
-  .reduced .hero-sticky { position: relative; }
+  .reduced .hero-sticky { position: relative; height: auto; }
+  .reduced .hero-sticky img { height: auto; }
 
   .title p.sub { font-size: 17px; color: var(--text-2); margin-top: 10px; }
   .title p.muted { font-size: 14px; margin-top: 8px; }
@@ -367,8 +368,11 @@
       if (idx < 0 || idx === drawn) return;
       var img = frames[idx];
       var cw = canvas.width, ch = canvas.height;
-      var scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      // Fit the whole frame (contain), centered, on the page background.
+      var scale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
       var w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+      ctx.fillStyle = '#16130F';
+      ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
       drawn = idx;
     }
