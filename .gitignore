@@ -1,0 +1,6 @@
+# Impeccable: engine binary the launcher downloads on first use, and runtime state
+.claude/skills/impeccable/scripts/bin/
+**/.impeccable/hook.cache.json
+.impeccable/live/
+.impeccable/history/
+.impeccable/config.local.json
