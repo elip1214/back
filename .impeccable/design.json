@@ -252,7 +252,7 @@
       "name": "Segmented Control",
       "kind": "custom",
       "refersTo": "segmented-track",
-      "description": "Two-option switch for month and Yes/No.",
+      "description": "Two-option switch for month.",
       "html": "<div class=\"ds-seg\"><button class=\"ds-seg-btn\" aria-pressed=\"true\">June</button><button class=\"ds-seg-btn\" aria-pressed=\"false\">July 4th</button></div>",
       "css": ".ds-seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;border-radius:12px;background:#2A2420}.ds-seg-btn{min-height:40px;border:0;border-radius:9px;background:transparent;color:#F7F2EA;font:600 15px -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;cursor:pointer}.ds-seg-btn:hover{background:rgba(247,242,234,0.06)}.ds-seg-btn:focus-visible{outline:2px solid #F7F2EA;outline-offset:2px}.ds-seg-btn[aria-pressed=true]{background:#F7F2EA;color:#17120E;box-shadow:0 1px 4px rgba(0,0,0,0.25)}"
     },

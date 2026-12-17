@@ -185,7 +185,7 @@ Soft and rounded throughout: panels 20, inputs and grouped lists 14, segmented t
 ## Components
 - **Primary pill (Submit, sticky Vote):** the one action style. Invite White fill, Ink text, 17 at 700, 54 tall (52 in the sticky bar), full width, fully rounded. Pressed: scale 0.985. Disabled: 60% opacity.
 - **City chips:** 44 tall pills in a 3-column grid with a strong hairline border; selected fills Invite White with Ink text.
-- **Segmented control (month, Yes/No):** a 12-radius track at 10% white with 3 padding; the selected segment fills Invite White with a small shadow.
+- **Segmented control (month):** a 12-radius track at 10% white with 3 padding; the selected segment fills Invite White with a small shadow.
 - **Panels:** Panel Smoke, a hairline border, 20 radius, 20 padding. Trip panels hold the icon (72), name and subtitle, then hairline-divided day rows. Cost panels hold a trip-colored dot before the name, line items with right-aligned tabular figures, and a bold total in the trip color above a strong hairline.
 - **Grouped option list (trip, weekends):** iOS inset-grouped rows inside one panel, 54 tall, hairline-separated. Each row has an optional 36 icon, the label and a right-side indicator (circle for one choice, rounded square for many) that fills Invite White with an Ink check when selected. Keyboard focus draws a 2 Invite White ring around the row.
 - **Text input:** 50 tall, Panel Smoke, 14 radius, 17 text, muted placeholder; focus turns the border Invite White.

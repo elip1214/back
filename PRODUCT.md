@@ -12,7 +12,7 @@ About 12 friends of Eli's, invited by a link in a group text. They open it on th
 
 ## Product Purpose
 
-A one-page site that helps Eli choose between two bachelor party trips (Bourbon Trail in Kentucky, or Mountains 2–3 hrs from Boston) and the weekend. Votes go to a Google Form. The votes inform the decision; Eli makes the final call. Success means every invited friend votes, with a trip choice, the weekends that work for them, and whether the Bourbon Trail cost works for them.
+A one-page site that helps Eli choose between two bachelor party trips (Bourbon Trail in Kentucky, or Mountains 2–3 hrs from Boston) and the weekend. Votes go to a Google Form. The votes inform the decision; Eli makes the final call. Success means every invited friend votes, with a trip choice and the weekends that work for them.
 
 ## Operating Context
 
