@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eli's Bachelor Party</title>
+<meta name="description" content="Two options for the bachelor party, help me choose.">
+<meta name="theme-color" content="#16130F">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elip1214.github.io/back/">
+<meta property="og:title" content="Eli's Bachelor Party">
+<meta property="og:description" content="Two options for the bachelor party, help me choose.">
+<meta property="og:image" content="https://elip1214.github.io/back/images/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/frames/frame-01.jpg">
+<style>
+  :root {
+    --bg: #16130F;
+    --card: #221D17;
+    --divider: #3A3128;
+    --input: #4A4036;
+    --text: #F4EFE7;
+    --text-2: #D9D1C5;
+    --muted: #B9AFA2;
+    --bourbon: #E29A4C;
+    --mountains: #7DB5C9;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .page { max-width: 430px; margin: 0 auto; }
+  h1, h2, h3 { font-family: Rye, serif; font-weight: 400; margin: 0; line-height: 1.2; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 26px; margin-bottom: 12px; }
+  h3 { font-size: 20px; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .bourbon { color: var(--bourbon); }
+  .mountains { color: var(--mountains); }
+
+  section { padding: 28px 20px; }
+  section + section { border-top: 1px solid var(--divider); }
+
+  /* Hero scroll animation */
+  .hero-scroll { position: relative; height: 300vh; }
+  .hero-sticky {
+    position: sticky; top: 0;
+    height: 100vh; height: 100svh;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .hero-sticky canvas, .hero-sticky img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+  }
+  .scroll-hint {
+    position: absolute; left: 0; right: 0; bottom: 24px;
+    text-align: center; font-size: 14px; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--text);
+    text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .scroll-hint::after {
+    content: ""; display: block; width: 10px; height: 10px; margin: 6px auto 0;
+    border-right: 2px solid var(--text); border-bottom: 2px solid var(--text);
+    transform: rotate(45deg);
+  }
+  .scroll-hint.hidden { opacity: 0; }
+  .reduced .hero-scroll { height: auto; }
+  .reduced .hero-sticky { position: relative; }
+
+  .title p.sub { font-size: 17px; color: var(--text-2); margin-top: 10px; }
+  .title p.muted { font-size: 14px; margin-top: 8px; }
+
+  .intro { color: var(--text-2); margin-bottom: 18px; }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .card + .card { margin-top: 14px; }
+  .card.trip-bourbon { border-top: 4px solid var(--bourbon); }
+  .card.trip-mountains { border-top: 4px solid var(--mountains); }
+
+  .trip-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .trip-head img { width: 72px; height: auto; flex: none; }
+  .trip-head .subtitle { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  .days { display: grid; grid-template-columns: 60px 1fr; gap: 12px 10px; margin: 0; }
+  .days dt { font-weight: 700; }
+  .days dt small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  .days dd { margin: 0; color: var(--text-2); }
+  .trip-note { margin-top: 14px; font-size: 14px; }
+
+  /* Cost picker */
+  .picker { display: grid; gap: 8px; margin-top: 10px; }
+  .picker.cities { grid-template-columns: repeat(3, 1fr); }
+  .picker.months { grid-template-columns: repeat(2, 1fr); margin-top: 12px; margin-bottom: 18px; }
+  .pick {
+    min-height: 46px; border-radius: 10px;
+    border: 1px solid var(--input); background: transparent; color: var(--text);
+    font: inherit; font-weight: 500; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pick[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  .cost h3 { margin-bottom: 10px; }
+  .lines { margin: 0; }
+  .line { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; color: var(--text-2); }
+  .line dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .line.total { border-top: 1px solid var(--divider); margin-top: 6px; padding-top: 10px; font-weight: 700; font-size: 18px; }
+  .trip-bourbon .total { color: var(--bourbon); }
+  .trip-mountains .total { color: var(--mountains); }
+  .cost-note { margin-top: 16px; font-size: 14px; }
+
+  /* Vote form */
+  form { display: grid; gap: 22px; }
+  .field-label { display: block; font-weight: 600; margin-bottom: 8px; }
+  .field-label .muted { font-weight: 400; font-size: 14px; }
+  input[type="text"] {
+    width: 100%; min-height: 48px; padding: 0 14px;
+    border-radius: 10px; border: 1px solid var(--input);
+    background: var(--card); color: var(--text); font: inherit;
+  }
+  input[type="text"]::placeholder { color: var(--muted); }
+  input[type="text"]:focus { outline: 2px solid var(--bourbon); outline-offset: 1px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; }
+  .options { display: grid; gap: 8px; }
+  .options.two { grid-template-columns: 1fr 1fr; }
+  .option {
+    display: flex; align-items: center; gap: 12px;
+    min-height: 48px; padding: 8px 14px;
+    border: 1px solid var(--input); border-radius: 10px;
+    background: var(--card); cursor: pointer;
+  }
+  .option:has(input:checked) { border-color: var(--text-2); }
+  .option input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #E29A4C; }
+  .option .icon { width: 36px; height: 36px; object-fit: contain; flex: none; }
+  .option .icons { display: flex; gap: 0; width: 36px; flex: none; }
+  .option .icons img { width: 18px; height: 18px; object-fit: contain; }
+  .option .label { font-weight: 500; }
+  .submit {
+    width: 100%; min-height: 50px; border: 0; border-radius: 10px;
+    background: var(--bourbon); color: var(--bg);
+    font: inherit; font-weight: 700; font-size: 17px; cursor: pointer;
+  }
+  .submit:disabled { opacity: 0.6; }
+  .questions { text-align: center; font-size: 14px; margin-top: 16px; }
+  .thanks { font-size: 18px; font-weight: 600; padding: 18px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero-scroll" id="heroScroll">
+    <div class="hero-sticky">
+      <canvas id="heroCanvas" aria-label="Map pulling back to reveal the group at a signpost" role="img"></canvas>
+      <div class="scroll-hint" id="scrollHint">Scroll</div>
+    </div>
+  </div>
+
+  <section class="title">
+    <h1>Eli's Bachelor Party</h1>
+    <p class="sub">Two options for the bachelor party, help me choose.</p>
+    <p class="muted">Vote at the end.</p>
+  </section>
+
+  <section>
+    <h2>The two trips</h2>
+    <p class="intro">June weekends run Thursday to Sunday. Thursday is optional: come early for a longer trip, or arrive Friday, when most activities start. July 4th weekend runs Friday to Monday.</p>
+
+    <div class="card trip-bourbon">
+      <div class="trip-head">
+        <img src="images/barrel.png" alt="">
+        <div>
+          <h3 class="bourbon">Bourbon Trail</h3>
+          <p class="subtitle">Kentucky · Thu–Sun</p>
+        </div>
+      </div>
+      <dl class="days">
+        <dt class="bourbon">Thu<small>Optional</small></dt>
+        <dd>Fly in early. Golf or Churchill Downs, dinner in Louisville.</dd>
+        <dt class="bourbon">Fri</dt>
+        <dd>Everyone arrives. Downtown distillery, night out in Louisville.</dd>
+        <dt class="bourbon">Sat</dt>
+        <dd>Full-day van tour of 3–4 distilleries.</dd>
+        <dt class="bourbon">Sun</dt>
+        <dd>Brunch, fly home.</dd>
+      </dl>
+    </div>
+
+    <div class="card trip-mountains">
+      <div class="trip-head">
+        <img src="images/mountain.png" alt="">
+        <div>
+          <h3 class="mountains">Mountains</h3>
+          <p class="subtitle">2–3 hrs from Boston · Thu–Sun</p>
+        </div>
+      </div>
+      <dl class="days">
+        <dt class="mountains">Thu<small>Optional</small></dt>
+        <dd>Drive up early. Settle in, grill at the house.</dd>
+        <dt class="mountains">Fri</dt>
+        <dd>Everyone arrives. Hike or lake.</dd>
+        <dt class="mountains">Sat</dt>
+        <dd>Lake or golf. Big dinner at the house.</dd>
+        <dt class="mountains">Sun</dt>
+        <dd>Breakfast, drive home.</dd>
+      </dl>
+      <p class="trip-note muted">Location TBD. Possibly free lodging.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it costs you</h2>
+    <p class="muted">Where are you coming from?</p>
+    <div class="picker cities" id="cities">
+      <button type="button" class="pick" data-city="Boston" aria-pressed="true">Boston</button>
+      <button type="button" class="pick" data-city="NYC" aria-pressed="false">NYC</button>
+      <button type="button" class="pick" data-city="LA" aria-pressed="false">LA</button>
+      <button type="button" class="pick" data-city="Chicago" aria-pressed="false">Chicago</button>
+      <button type="button" class="pick" data-city="Montreal" aria-pressed="false">Montreal</button>
+    </div>
+    <div class="picker months" id="months">
+      <button type="button" class="pick" data-month="june" aria-pressed="true">June</button>
+      <button type="button" class="pick" data-month="july" aria-pressed="false">July 4th</button>
+    </div>
+
+    <div class="card cost trip-bourbon">
+      <h3 class="bourbon">Bourbon Trail</h3>
+      <dl class="lines" id="bourbonLines" aria-live="polite"></dl>
+    </div>
+    <div class="card cost trip-mountains">
+      <h3 class="mountains">Mountains</h3>
+      <dl class="lines" id="mountainLines" aria-live="polite"></dl>
+    </div>
+    <p class="cost-note muted">Estimates per person, including Thursday. Low end is basic economy and a quiet weekend; high end is main economy and nights out.</p>
+  </section>
+
+  <section>
+    <h2>Vote</h2>
+    <div id="voteArea">
+      <form id="voteForm">
+        <div>
+          <label class="field-label" for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="First and last" autocomplete="name" required>
+        </div>
+
+        <fieldset>
+          <legend class="field-label">Which trip?</legend>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="trip" value="Bourbon Trail" required>
+              <img class="icon" src="images/barrel.png" alt="">
+              <span class="label bourbon">Bourbon Trail</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="trip" value="Mountains">
+              <img class="icon" src="images/mountain.png" alt="">
+              <span class="label mountains">Mountains</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="trip" value="Either works">
+              <span class="icons"><img src="images/barrel.png" alt=""><img src="images/mountain.png" alt=""></span>
+              <span class="label">Either works</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="field-label">Which weekends work? <span class="muted">Pick all that apply</span></legend>
+          <div class="options">
+            <label class="option"><input type="checkbox" name="weekend" value="June 3–6 (Thu–Sun)"><span class="label">June 3–6 (Thu–Sun)</span></label>
+            <label class="option"><input type="checkbox" name="weekend" value="June 10–13 (Thu–Sun)"><span class="label">June 10–13 (Thu–Sun)</span></label>
+            <label class="option"><input type="checkbox" name="weekend" value="July 2–5 (Fri–Mon)"><span class="label">July 2–5 (Fri–Mon)</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="field-label">Does the Bourbon Trail cost work for you?</legend>
+          <div class="options two">
+            <label class="option"><input type="radio" name="cost" value="Yes"><span class="label">Yes</span></label>
+            <label class="option"><input type="radio" name="cost" value="No"><span class="label">No</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="submit" id="submitBtn">Submit</button>
+      </form>
+    </div>
+    <p class="questions muted">Questions? Text Eli.</p>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero scroll animation ---------- */
+  var FRAME_COUNT = 25;
+  var section = document.getElementById('heroScroll');
+  var canvas = document.getElementById('heroCanvas');
+  var hint = document.getElementById('scrollHint');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function framePath(i) {
+    return 'images/frames/frame-' + String(i).padStart(2, '0') + '.jpg';
+  }
+
+  if (reduced) {
+    document.documentElement.classList.add('reduced');
+    var still = document.createElement('img');
+    still.src = framePath(FRAME_COUNT);
+    still.alt = 'The group at the signpost';
+    canvas.replaceWith(still);
+    hint.remove();
+  } else {
+    var ctx = canvas.getContext('2d');
+    var frames = [];
+    var current = 0;
+    var drawn = -1;
+
+    for (var i = 1; i <= FRAME_COUNT; i++) {
+      var img = new Image();
+      img.decoding = 'async';
+      img.src = framePath(i);
+      (function (idx, im) {
+        im.onload = function () {
+          if (idx === current || drawn === -1) { drawn = -1; render(); }
+        };
+      })(i - 1, img);
+      frames.push(img);
+    }
+
+    function sizeCanvas() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      drawn = -1;
+      render();
+    }
+
+    // Use the requested frame, or the nearest one already loaded.
+    function pickLoaded(idx) {
+      for (var d = 0; d < FRAME_COUNT; d++) {
+        var a = frames[idx - d], b = frames[idx + d];
+        if (a && a.complete && a.naturalWidth) return idx - d;
+        if (b && b.complete && b.naturalWidth) return idx + d;
+      }
+      return -1;
+    }
+
+    function render() {
+      var idx = pickLoaded(current);
+      if (idx < 0 || idx === drawn) return;
+      var img = frames[idx];
+      var cw = canvas.width, ch = canvas.height;
+      var scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      var w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      drawn = idx;
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var rect = section.getBoundingClientRect();
+        var span = section.offsetHeight - canvas.clientHeight;
+        var p = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0;
+        current = Math.round(p * (FRAME_COUNT - 1));
+        render();
+        hint.classList.toggle('hidden', window.scrollY > 10);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', sizeCanvas);
+    sizeCanvas();
+    onScroll();
+  }
+
+  /* ---------- Costs ---------- */
+  var bourbonFlights = {
+    Boston:   { june: [490, 590], july: [590, 710] },
+    NYC:      { june: [360, 460], july: [430, 550] },
+    LA:       { june: [380, 480], july: [455, 575] },
+    Chicago:  { june: [390, 490], july: [470, 590] },
+    Montreal: { june: [450, 550], july: [540, 660] }
+  };
+  var mountainFlights = {
+    NYC:     { june: 400, july: 480 },
+    LA:      { june: 600, july: 720 },
+    Chicago: { june: 400, july: 480 }
+  };
+
+  var state = { city: 'Boston', month: 'june' };
+
+  function fmt(n) { return n.toLocaleString('en-US'); }
+  function range(r) {
+    return r[0] === r[1] ? '$' + fmt(r[0]) : '$' + fmt(r[0]) + '–' + fmt(r[1]);
+  }
+
+  function renderLines(el, items) {
+    var lo = 0, hi = 0, html = '';
+    items.forEach(function (it) {
+      lo += it[1][0]; hi += it[1][1];
+      html += '<div class="line"><dt>' + it[0] + '</dt><dd>' + range(it[1]) + '</dd></div>';
+    });
+    html += '<div class="line total"><dt>Total</dt><dd>' + range([lo, hi]) + '</dd></div>';
+    el.innerHTML = html;
+  }
+
+  function renderCosts() {
+    var c = state.city, m = state.month;
+    renderLines(document.getElementById('bourbonLines'), [
+      ['Flights', bourbonFlights[c][m]],
+      ['Lodging, up to 3 nights', [250, 350]],
+      ['Distillery tour + van', [300, 400]],
+      ['Food and drinks', [300, 450]]
+    ]);
+
+    var mtn = [];
+    if (mountainFlights[c]) {
+      var f = mountainFlights[c][m];
+      mtn.push(['Flight to Boston', [f, f]]);
+    }
+    mtn.push(['Lodging, up to 3 nights', [0, 300]]);
+    mtn.push(c === 'Montreal' ? ['Gas, drive from Montreal', [60, 100]] : ['Gas, shared car', [30, 60]]);
+    mtn.push(['Food and drinks', [300, 450]]);
+    renderLines(document.getElementById('mountainLines'), mtn);
+  }
+
+  function wirePicker(id, key, attr) {
+    var group = document.getElementById(id);
+    group.addEventListener('click', function (e) {
+      var btn = e.target.closest('.pick');
+      if (!btn) return;
+      group.querySelectorAll('.pick').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      state[key] = btn.getAttribute(attr);
+      renderCosts();
+    });
+  }
+  wirePicker('cities', 'city', 'data-city');
+  wirePicker('months', 'month', 'data-month');
+  renderCosts();
+
+  /* ---------- Vote ---------- */
+  var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSckJ8D0ZzuCB4RW2yfKw7o1Jr296VAazHaX3oBnb7pu4sYJjg/formResponse';
+  var form = document.getElementById('voteForm');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.elements.name.value.trim();
+    var trip = form.querySelector('input[name="trip"]:checked');
+    if (!name) { form.elements.name.value = ''; form.reportValidity(); return; }
+    if (!trip) { form.reportValidity(); return; }
+
+    var body = new URLSearchParams();
+    body.append('entry.845448267', name);
+    body.append('entry.605720229', trip.value);
+    form.querySelectorAll('input[name="weekend"]:checked').forEach(function (cb) {
+      body.append('entry.1748126855', cb.value);
+    });
+    var cost = form.querySelector('input[name="cost"]:checked');
+    if (cost) body.append('entry.948656647', cost.value);
+
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+
+    function done() {
+      document.getElementById('voteArea').innerHTML = '<p class="card thanks">Thanks, got your vote.</p>';
+    }
+    // no-cors hides Google's response; a rejection means the request never went out.
+    fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: body })
+      .then(done, function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
