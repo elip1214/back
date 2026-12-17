@@ -344,9 +344,19 @@
 <script>
   /* ---------- Guest list ----------
      The name each friend types to get in. Matching ignores capitals and accents,
-     and a first name alone also works. Add one entry per person. */
+     and a first name alone also works, as does a first name followed by a last name.
+     Add one entry per name someone might type. */
   var GUESTS = [
-    'Eli'
+    'Eli',
+    'Grant',
+    'Seamus',
+    'Daniel',            // two Daniels; one entry covers both
+    'Benji', 'Benjamin',
+    'Noah',
+    'Adam',              // two Adams; one entry covers both
+    'Jonathan',
+    'Eric',
+    'Pete', 'Peter'
   ];
 
   (function () {
@@ -361,7 +371,7 @@
       for (var i = 0; i < GUESTS.length; i++) {
         var full = GUESTS[i].trim(), n = norm(full), first = full.split(/\s+/)[0];
         if (t === n) return full;
-        if (t === norm(first)) return first;
+        if (t === norm(first) || t.split(' ')[0] === norm(first)) return first;
       }
       return null;
     };
