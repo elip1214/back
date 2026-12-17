@@ -98,9 +98,9 @@
   .title h1 { font-size: 38px; line-height: 1.1; text-wrap: balance; }
   .letter { margin-top: 16px; color: var(--text-2); font-size: 16px; line-height: 1.5; }
   .letter p { text-wrap: pretty; }
-  .letter p + p, .letter h2 + p, .letter p + h2, .letter ol { margin-top: 12px; }
-  .letter p + h2, .letter ol + h2 { margin-top: 24px; }
-  .letter h2 { font-family: var(--font); font-size: 15px; font-weight: 650; font-synthesis: weight; line-height: 1.4; color: var(--text); margin-bottom: 0; }
+  .letter p + p, .letter h3 + p, .letter p + h3, .letter ol { margin-top: 12px; }
+  .letter p + h3, .letter ol + h3 { margin-top: 24px; }
+  .letter h3 { font-family: var(--font); font-size: 15px; font-weight: 650; font-synthesis: weight; line-height: 1.4; color: var(--text); margin-bottom: 0; }
   .letter ol { list-style: none; padding: 0; margin-bottom: 0; }
   .letter li { display: grid; grid-template-columns: 22px 1fr; }
   .letter li + li { margin-top: 4px; }
@@ -165,6 +165,11 @@
   .trip-bourbon { --trip: var(--bourbon); }
   .trip-mountains { --trip: var(--mountains); }
   .cost h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--trip); flex: none; }
+  .sums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .sum { display: grid; gap: 4px; padding: 14px 14px 13px; border-radius: 16px; }
+  .sum-name { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 16px; line-height: 1.2; }
+  .sum-name::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--trip); flex: none; }
+  .sum-total { font-weight: 700; font-size: clamp(16px, 5vw, 19px); font-variant-numeric: tabular-nums; color: var(--trip); white-space: nowrap; }
   .lines { margin: 0; }
   .line { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; color: var(--text-2); }
   .line dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text); }
@@ -420,9 +425,9 @@
     <h1>Eli's Bachelor Party</h1>
     <div class="letter">
       <p>Absolutely stoked and can’t wait to celebrate with you all at my bachelor party. I am sending this out to help decide on weekend and location. Not a democratic process, ultimately I’ll just pick based on the answers. Tried to give you a sense of what the weekend would look like with the two different options below.</p>
-      <h2>The weekends:</h2>
+      <h3>The weekends:</h3>
       <p>The potential weekends are June&nbsp;3–6, June&nbsp;10–13, July&nbsp;2–5. I’ll be going out for 3&nbsp;nights, and since the 4th of July holiday is observed on Monday, that weekend would be Fri–Mon, vs Thu–Sun for the others.</p>
-      <h2>The places:</h2>
+      <h3>The places:</h3>
       <ol>
         <li><span class="mark bourbon">a.</span><span>Kentucky for Bourbon trail tour</span></li>
         <li><span class="mark mountains">b.</span><span>New Hampshire for northeast mountains</span></li>
@@ -481,6 +486,12 @@
     <div class="segmented" id="months">
       <button type="button" class="pick" data-month="june" aria-pressed="true">June</button>
       <button type="button" class="pick" data-month="july" aria-pressed="false">July 4th</button>
+    </div>
+
+    <!-- Both totals at a glance; the breakdowns below carry the same figures for screen readers. -->
+    <div class="sums" aria-hidden="true">
+      <div class="panel sum trip-bourbon"><span class="sum-name">Bourbon Trail</span><span class="sum-total" id="bourbonSum"></span></div>
+      <div class="panel sum trip-mountains"><span class="sum-name">Mountains</span><span class="sum-total" id="mountainSum"></span></div>
     </div>
 
     <div class="panel cost trip-bourbon">
@@ -756,11 +767,12 @@
     });
     html += '<div class="line total"><dt>Total</dt><dd>' + range([lo, hi]) + '</dd></div>';
     el.innerHTML = html;
+    return range([lo, hi]);
   }
 
   function renderCosts() {
     var c = state.city, m = state.month;
-    renderLines(document.getElementById('bourbonLines'), [
+    document.getElementById('bourbonSum').textContent = renderLines(document.getElementById('bourbonLines'), [
       ['Flights', bourbonFlights[c][m]],
       ['Lodging, up to 3 nights', [250, 350]],
       ['Distillery tour + van', [300, 400]],
@@ -775,7 +787,7 @@
     mtn.push(['Lodging, up to 3 nights', [0, 300]]);
     mtn.push(c === 'Montreal' ? ['Gas, drive from Montreal', [60, 100]] : ['Gas, shared car', [30, 60]]);
     mtn.push(['Food and drinks', [300, 450]]);
-    renderLines(document.getElementById('mountainLines'), mtn);
+    document.getElementById('mountainSum').textContent = renderLines(document.getElementById('mountainLines'), mtn);
   }
 
   function wirePicker(id, key, attr) {

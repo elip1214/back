@@ -169,7 +169,7 @@ A warm near-black page, tinted by the art, with near-white text and two trip col
 - **Label** (650, 15): form group labels, day names, chip text. Submit and Vote pills are Rye 400 at 20.
 - **Small** (400, 14): cost note, trip note, "Questions? Text Eli."; day "Optional" at 12.
 
-Cost figures use tabular numerals.
+Cost figures use tabular numerals. The cost section opens with a two-tile totals row (trip name in Rye 16 with its dot, total in the trip color at 16 to 19, scaling with the screen) so both totals read together; the full breakdowns follow.
 
 ## Name gate and envelope
 The name screen sits on the same blurred painting and scrim, with the prompt in Rye at 30 and the regular input and white pill. The envelope art (`images/envelope/`) is cut from Eli's envelope painting: the back body, the top flap with the compass seal, the flap's inside, and a plain front made from the same paper. Names and the back title are set in Rye in dark ink (rgba(66, 36, 13, 0.9)). Sequence: front with the name, a 1s flip to the back, the flap lifts, the hero's first frame slides out like a letter (`envelope-pocket.webp` holds it in), then grows to exactly where the hero draws that frame and hands off to the page. Reduced motion swaps the faces with no flip. A tap on the envelope skips to the page. Returning visitors get a "Replay envelope" pill (envelope icon, translucent dark, top right of the column), shown only while scrolled to the very top; it replays the envelope with their saved name.
