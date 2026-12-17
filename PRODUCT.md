@@ -12,7 +12,7 @@ About 12 friends of Eli's, invited by a link in a group text. They open it on th
 
 ## Product Purpose
 
-A one-page site that helps Eli choose between two bachelor party trips (Bourbon Trail in Kentucky, or Mountains 2–3 hrs from Boston) and the weekend. Votes go to a Google Form. The votes inform the decision; Eli makes the final call. Success means every invited friend votes, with a trip choice, the weekends that work for them, and whether the Bourbon Trail cost works for them.
+A one-page site that helps Eli choose between two bachelor party trips (Bourbon Trail in Kentucky, or Mountains 2–3 hrs from Boston) and the weekend. Votes go to a Google Form. The votes inform the decision; Eli makes the final call. Success means every invited friend votes, with a trip choice and the weekends that work for them.
 
 ## Operating Context
 
@@ -50,3 +50,6 @@ A one-page site that helps Eli choose between two bachelor party trips (Bourbon 
 - Costs are honest estimates shown per person from the friend's own city.
 - Eli's brief and words win over design taste.
 - It must work on any friend's phone on the first tap from a group text.
+
+## Name gate
+The site opens on a name screen ("Please enter your name"). The name must be on the guest list (`GUESTS` at the top of `index.html`; a first name alone works). A matching name plays an envelope addressed to that person, which flips to its back ("Eli's Bachelor Party", wax seal) and opens into the page. The name is remembered on that device, so return visits skip the gate. It is a soft gate: the guest list is readable in the page source.

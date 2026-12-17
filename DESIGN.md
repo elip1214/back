@@ -15,23 +15,23 @@ colors:
   lake-blue: "#86BFD3"
 typography:
   display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "40px"
-    fontWeight: 800
-    lineHeight: 1.04
-    letterSpacing: "-0.03em"
+    fontFamily: "Rye, Georgia, serif"
+    fontSize: "38px"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "0"
   headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "28px"
-    fontWeight: 750
-    lineHeight: 1.15
-    letterSpacing: "-0.022em"
-  title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "21px"
-    fontWeight: 700
+    fontFamily: "Rye, Georgia, serif"
+    fontSize: "26px"
+    fontWeight: 400
     lineHeight: 1.2
-    letterSpacing: "-0.015em"
+    letterSpacing: "0"
+  title:
+    fontFamily: "Rye, Georgia, serif"
+    fontSize: "20px"
+    fontWeight: 400
+    lineHeight: 1.25
+    letterSpacing: "0"
   lead:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
     fontSize: "18px"
@@ -123,7 +123,7 @@ Energy comes from the hero scroll and the painting, not from decoration. Everyth
 
 **Key Characteristics:**
 - Painting-tinted dark ground under a scrim, never a flat or light background.
-- System sans: heavy and tightly tracked at display sizes, plain at text sizes.
+- Rye wood type for headings, trip names and the two action pills, like the painting's signpost; system sans for everything people read or fill in.
 - Rounded translucent-dark panels with hairline rows.
 - One action color: near-white pills with dark text.
 - Trip colors mark ownership only: day labels, total figures, dots.
@@ -155,19 +155,24 @@ A warm near-black page, tinted by the art, with near-white text and two trip col
 **The 4.5 Floor Rule.** Muted text sits at 68% white and the scrim starts at 66%, the minimum that keeps it at 4.5:1 over the lightest part of the painting. Don't lighten either.
 
 ## Typography
-**Display Font:** the platform system sans (SF Pro Display on iPhone, Roboto or Segoe UI elsewhere). Chosen because the craft bar is Apple Invites, which uses it; heavy weights and negative tracking give the title its punch.
-**Body Font:** the same system sans at text sizes (SF Pro Text on iPhone).
+**Display Font:** Rye (Google Fonts, self-hosted at assets/fonts/rye-400-latin.woff2), a single-weight wood-type face that matches the painting's signpost. Added at Eli's request in December 2026 to make the page more fun. Always weight 400, no synthetic bold, no tracking.
+**Body Font:** the platform system sans (SF Pro Text on iPhone, Roboto or Segoe UI elsewhere) for all reading and form text.
+
+**The Blend Rule.** Rye only goes on short display text: the title, section headings, trip names (trip and cost panels, the vote options), the a./b. marks in the letter, the thanks line, and the Submit and Vote pills. Body copy, labels, figures and inputs stay in the system sans.
 
 ### Hierarchy
-- **Display** (800, 40, 1.04, -0.03em): the page title only, balanced across lines.
-- **Headline** (750, 28, 1.15, -0.022em): section headings.
-- **Title** (700, 21, 1.2, -0.015em): trip names in trip and cost panels.
+- **Display** (Rye 400, 38, 1.1): the page title only, balanced across lines.
+- **Headline** (Rye 400, 26, 1.2): section headings.
+- **Title** (Rye 400, 20, 1.25): trip names in trip and cost panels; 18 in the vote options.
 - **Lead** (400, 18, 1.4): the line under the title.
 - **Body** (400, 16, 1.5): intro and itinerary text.
-- **Label** (650, 15): form group labels, day names, chip and button text (button text at 17, 700).
+- **Label** (650, 15): form group labels, day names, chip text. Submit and Vote pills are Rye 400 at 20.
 - **Small** (400, 14): cost note, trip note, "Questions? Text Eli."; day "Optional" at 12.
 
 Cost figures use tabular numerals.
+
+## Name gate and envelope
+The name screen sits on the same blurred painting and scrim, with the prompt in Rye at 30 and the regular input and white pill. The envelope art (`images/envelope/`) is cut from Eli's envelope painting: the back body, the top flap with the compass seal, the flap's inside, and a plain front made from the same paper. Names and the back title are set in Rye in dark ink (rgba(66, 36, 13, 0.9)). Sequence: front with the name, a 1s flip to the back, the flap lifts, then the envelope drops away into the page. Reduced motion swaps the faces with no flip. A tap on the envelope skips to the page.
 
 ## Layout
 A single 430 column centered at every width, designed at 390. Sections are padded 40 top and bottom and 20 at the sides, separated by a full-width hairline. Panels are padded 20 and stack 14–16 apart. The form stacks its groups 26 apart. The page keeps 96 of bottom padding so the sticky Vote pill never hides the last line. Itinerary rows are a two-column grid: a 64 day column, then the plan.
@@ -185,7 +190,7 @@ Soft and rounded throughout: panels 20, inputs and grouped lists 14, segmented t
 ## Components
 - **Primary pill (Submit, sticky Vote):** the one action style. Invite White fill, Ink text, 17 at 700, 54 tall (52 in the sticky bar), full width, fully rounded. Pressed: scale 0.985. Disabled: 60% opacity.
 - **City chips:** 44 tall pills in a 3-column grid with a strong hairline border; selected fills Invite White with Ink text.
-- **Segmented control (month, Yes/No):** a 12-radius track at 10% white with 3 padding; the selected segment fills Invite White with a small shadow.
+- **Segmented control (month):** a 12-radius track at 10% white with 3 padding; the selected segment fills Invite White with a small shadow.
 - **Panels:** Panel Smoke, a hairline border, 20 radius, 20 padding. Trip panels hold the icon (72), name and subtitle, then hairline-divided day rows. Cost panels hold a trip-colored dot before the name, line items with right-aligned tabular figures, and a bold total in the trip color above a strong hairline.
 - **Grouped option list (trip, weekends):** iOS inset-grouped rows inside one panel, 54 tall, hairline-separated. Each row has an optional 36 icon, the label and a right-side indicator (circle for one choice, rounded square for many) that fills Invite White with an Ink check when selected. Keyboard focus draws a 2 Invite White ring around the row.
 - **Text input:** 50 tall, Panel Smoke, 14 radius, 17 text, muted placeholder; focus turns the border Invite White.
