@@ -54,7 +54,7 @@
   section + section { border-top: 1px solid var(--divider); }
 
   /* Hero scroll animation */
-  .hero-scroll { position: relative; height: 300vh; }
+  .hero-scroll { position: relative; height: 360vh; }
   .hero-sticky {
     position: sticky; top: 0;
     height: 100vh; height: 100svh;
@@ -320,62 +320,90 @@
     return 'images/frames/frame-' + String(i).padStart(2, '0') + '.jpg';
   }
 
+  // frame-25 is the center crop of hero.png. After the frames, the camera keeps
+  // pulling back from that crop to the whole of hero.png.
+  var HERO_SRC = 'images/hero.png';
+  var FRAMES_SHARE = 0.8; // share of the scroll spent stepping through frames
+
   if (reduced) {
     document.documentElement.classList.add('reduced');
     var still = document.createElement('img');
-    still.src = framePath(FRAME_COUNT);
+    still.src = HERO_SRC;
     still.alt = 'The group at the signpost';
     canvas.replaceWith(still);
     hint.remove();
   } else {
     var ctx = canvas.getContext('2d');
     var frames = [];
-    var current = 0;
-    var drawn = -1;
+    var current = 0;   // frame index 0–24
+    var zoom = 0;      // 0 = frame-25 crop, 1 = whole hero.png
+    var drawnKey = '';
+
+    function loaded(im) { return im && im.complete && im.naturalWidth > 0; }
+    function redraw() { drawnKey = ''; render(); }
 
     for (var i = 1; i <= FRAME_COUNT; i++) {
       var img = new Image();
       img.decoding = 'async';
+      img.onload = redraw;
       img.src = framePath(i);
-      (function (idx, im) {
-        im.onload = function () {
-          if (idx === current || drawn === -1) { drawn = -1; render(); }
-        };
-      })(i - 1, img);
       frames.push(img);
     }
+    var hero = new Image();
+    hero.decoding = 'async';
+    hero.onload = redraw;
+    hero.src = HERO_SRC;
 
     function sizeCanvas() {
       var dpr = Math.min(window.devicePixelRatio || 1, 3);
       canvas.width = Math.round(canvas.clientWidth * dpr);
       canvas.height = Math.round(canvas.clientHeight * dpr);
-      drawn = -1;
-      render();
+      redraw();
     }
 
     // Use the requested frame, or the nearest one already loaded.
     function pickLoaded(idx) {
       for (var d = 0; d < FRAME_COUNT; d++) {
-        var a = frames[idx - d], b = frames[idx + d];
-        if (a && a.complete && a.naturalWidth) return idx - d;
-        if (b && b.complete && b.naturalWidth) return idx + d;
+        if (loaded(frames[idx - d])) return idx - d;
+        if (loaded(frames[idx + d])) return idx + d;
       }
       return -1;
     }
 
-    function render() {
-      var idx = pickLoaded(current);
-      if (idx < 0 || idx === drawn) return;
-      var img = frames[idx];
+    function paint(img, scale) {
       var cw = canvas.width, ch = canvas.height;
-      // Fit the whole frame (contain), centered, on the page background.
-      var scale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
       var w = img.naturalWidth * scale, h = img.naturalHeight * scale;
       ctx.fillStyle = '#16130F';
       ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-      drawn = idx;
     }
+
+    function render() {
+      var cw = canvas.width, ch = canvas.height;
+      if (!cw || !ch) return;
+
+      if (zoom > 0 && loaded(hero) && loaded(frames[FRAME_COUNT - 1])) {
+        var key = 'z' + zoom.toFixed(4);
+        if (key === drawnKey) return;
+        var last = frames[FRAME_COUNT - 1];
+        // Start at the scale where hero.png's center lines up with frame-25,
+        // end at the scale where the whole of hero.png fits.
+        var sStart = Math.min(cw / last.naturalWidth, ch / last.naturalHeight) * (last.naturalHeight / hero.naturalHeight);
+        var sEnd = Math.min(cw / hero.naturalWidth, ch / hero.naturalHeight);
+        paint(hero, sStart + (sEnd - sStart) * zoom);
+        drawnKey = key;
+        return;
+      }
+
+      var idx = pickLoaded(current);
+      if (idx < 0 || 'f' + idx === drawnKey) return;
+      var img = frames[idx];
+      // Fit the whole frame (contain), centered, on the page background.
+      paint(img, Math.min(cw / img.naturalWidth, ch / img.naturalHeight));
+      drawnKey = 'f' + idx;
+    }
+
+    function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
 
     var ticking = false;
     function onScroll() {
@@ -386,7 +414,9 @@
         var rect = section.getBoundingClientRect();
         var span = section.offsetHeight - canvas.clientHeight;
         var p = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0;
-        current = Math.round(p * (FRAME_COUNT - 1));
+        var fp = Math.min(1, p / FRAMES_SHARE);
+        current = Math.round(fp * (FRAME_COUNT - 1));
+        zoom = p > FRAMES_SHARE ? ease((p - FRAMES_SHARE) / (1 - FRAMES_SHARE)) : 0;
         render();
         hint.classList.toggle('hidden', window.scrollY > 10);
       });
