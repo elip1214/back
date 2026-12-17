@@ -33,6 +33,8 @@
     --bourbon: #E8A057;
     --mountains: #86BFD3;
     --ink: #17120E;
+    --action: #F0B868;      /* envelope paper: buttons and selected controls */
+    --on-action: #2E1A0A;
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-display: "Rye", Georgia, serif;
   }
@@ -98,9 +100,9 @@
   .title h1 { font-size: 38px; line-height: 1.1; text-wrap: balance; }
   .letter { margin-top: 16px; color: var(--text-2); font-size: 16px; line-height: 1.5; }
   .letter p { text-wrap: pretty; }
-  .letter p + p, .letter h2 + p, .letter p + h2, .letter ol { margin-top: 12px; }
-  .letter p + h2, .letter ol + h2 { margin-top: 24px; }
-  .letter h2 { font-family: var(--font); font-size: 15px; font-weight: 650; font-synthesis: weight; line-height: 1.4; color: var(--text); margin-bottom: 0; }
+  .letter p + p, .letter h3 + p, .letter p + h3, .letter ol { margin-top: 12px; }
+  .letter p + h3, .letter ol + h3 { margin-top: 24px; }
+  .letter h3 { font-family: var(--font); font-size: 15px; font-weight: 650; font-synthesis: weight; line-height: 1.4; color: var(--text); margin-bottom: 0; }
   .letter ol { list-style: none; padding: 0; margin-bottom: 0; }
   .letter li { display: grid; grid-template-columns: 22px 1fr; }
   .letter li + li { margin-top: 4px; }
@@ -150,7 +152,7 @@
     -webkit-tap-highlight-color: transparent;
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
-  .pick[aria-pressed="true"] { background: var(--text); color: var(--ink); border-color: var(--text); }
+  .pick[aria-pressed="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); }
   .segmented {
     display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
     margin: 12px 0 22px; padding: 3px;
@@ -171,6 +173,7 @@
   .line.total { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line-strong); font-weight: 700; font-size: 18px; color: var(--text); }
   .trip-bourbon .line.total dd { color: var(--bourbon); }
   .trip-mountains .line.total dd { color: var(--mountains); }
+  .cost-note + .cost-note { margin-top: 6px; }
   .cost-note { margin-top: 18px; font-size: 14px; color: var(--muted); text-wrap: pretty; }
 
   /* Vote form, iOS-style grouped lists */
@@ -208,17 +211,17 @@
   .indicator.box { border-radius: 7px; }
   .indicator::after {
     content: ""; width: 10px; height: 6px; margin-top: -2px;
-    border-left: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink);
+    border-left: 2.5px solid var(--on-action); border-bottom: 2.5px solid var(--on-action);
     transform: rotate(-45deg); opacity: 0;
   }
-  .option input:checked ~ .indicator { background: var(--text); border-color: var(--text); }
+  .option input:checked ~ .indicator { background: var(--action); border-color: var(--action); }
   .option input:checked ~ .indicator::after { opacity: 1; }
   .option:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: -2px; border-radius: 14px; }
 
   .submit {
     -webkit-appearance: none; appearance: none;
     width: 100%; min-height: 54px; border: 0; border-radius: 999px;
-    background: var(--text); color: var(--ink);
+    background: var(--action); color: var(--on-action);
     font: inherit; font-weight: 700; font-size: 17px; cursor: pointer;
   }
   .option .label.bourbon, .option .label.mountains { font-family: var(--font-display); font-size: 18px; font-synthesis: none; }
@@ -241,7 +244,7 @@
   .vote-bar a {
     display: flex; align-items: center; justify-content: center;
     max-width: 390px; min-height: 52px; margin: 0 auto; border-radius: 999px;
-    background: var(--text); color: var(--ink); text-decoration: none;
+    background: var(--action); color: var(--on-action); text-decoration: none;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   }
   @media (prefers-reduced-motion: reduce) { .vote-bar { transition: none; } }
@@ -420,9 +423,9 @@
     <h1>Eli's Bachelor Party</h1>
     <div class="letter">
       <p>Absolutely stoked and can’t wait to celebrate with you all at my bachelor party. I am sending this out to help decide on weekend and location. Not a democratic process, ultimately I’ll just pick based on the answers. Tried to give you a sense of what the weekend would look like with the two different options below.</p>
-      <h2>The weekends:</h2>
+      <h3>The weekends:</h3>
       <p>The potential weekends are June&nbsp;3–6, June&nbsp;10–13, July&nbsp;2–5. I’ll be going out for 3&nbsp;nights, and since the 4th of July holiday is observed on Monday, that weekend would be Fri–Mon, vs Thu–Sun for the others.</p>
-      <h2>The places:</h2>
+      <h3>The places:</h3>
       <ol>
         <li><span class="mark bourbon">a.</span><span>Kentucky for Bourbon trail tour</span></li>
         <li><span class="mark mountains">b.</span><span>New Hampshire for northeast mountains</span></li>
@@ -492,6 +495,7 @@
       <dl class="lines" id="mountainLines" aria-live="polite"></dl>
     </div>
     <p class="cost-note">Estimates per person, including Thursday. Low end is basic economy and a quiet weekend; high end is main economy and nights out.</p>
+    <p class="cost-note">This is very much just a guess</p>
   </section>
 
   <section id="vote">
@@ -538,6 +542,17 @@
             <label class="option"><input type="checkbox" name="weekend" value="June 3–6 (Thu–Sun)"><span class="label">June 3–6 (Thu–Sun)</span><span class="indicator box" aria-hidden="true"></span></label>
             <label class="option"><input type="checkbox" name="weekend" value="June 10–13 (Thu–Sun)"><span class="label">June 10–13 (Thu–Sun)</span><span class="indicator box" aria-hidden="true"></span></label>
             <label class="option"><input type="checkbox" name="weekend" value="July 2–5 (Fri–Mon)"><span class="label">July 2–5 (Fri–Mon)</span><span class="indicator box" aria-hidden="true"></span></label>
+          </div>
+        </fieldset>
+
+        <!-- Just for fun: never sent to the form. -->
+        <fieldset>
+          <legend class="field-label">Your Guinness of choice</legend>
+          <div class="group panel">
+            <label class="option"><input type="radio" name="guinness" value="Guinness"><span class="label">Guinness</span><span class="indicator" aria-hidden="true"></span></label>
+            <label class="option"><input type="radio" name="guinness" value="Guinness"><span class="label">Guinness</span><span class="indicator" aria-hidden="true"></span></label>
+            <label class="option"><input type="radio" name="guinness" value="Guinness"><span class="label">Guinness</span><span class="indicator" aria-hidden="true"></span></label>
+            <label class="option"><input type="radio" name="guinness" value="Lagavulin 16"><span class="label">Lagavulin 16</span><span class="indicator" aria-hidden="true"></span></label>
           </div>
         </fieldset>
 

@@ -125,14 +125,16 @@ Energy comes from the hero scroll and the painting, not from decoration. Everyth
 - Painting-tinted dark ground under a scrim, never a flat or light background.
 - Rye wood type for headings, trip names and the two action pills, like the painting's signpost; system sans for everything people read or fill in.
 - Rounded translucent-dark panels with hairline rows.
-- One action color: near-white pills with dark text.
+- One action color: envelope-paper pills with dark brown text.
 - Trip colors mark ownership only: day labels, total figures, dots.
 
 ## Colors
 A warm near-black page, tinted by the art, with near-white text and two trip colors used sparingly.
 
 ### Primary
-- **Invite White** (#F7F2EA): all primary text, selected chips and segments, the Submit and sticky Vote pills.
+- **Invite White** (#F7F2EA): all primary text.
+- **Envelope Paper** (#F0B868): the action color, taken from Eli's envelope painting. Fills selected chips and segments, checked indicators, and the Open, Submit and sticky Vote pills. Chosen by Eli in December 2026 over the earlier white.
+- **Paper Ink** (#2E1A0A): text and checks on Envelope Paper (9:1).
 
 ### Secondary
 - **Bourbon Amber** (#E8A057): Bourbon Trail day labels, its cost dot and total, its vote label.
@@ -145,12 +147,12 @@ A warm near-black page, tinted by the art, with near-white text and two trip col
 - **Secondary Text** (80% Invite White): subtitles, itinerary text, intro.
 - **Muted Text** (68% Invite White): notes, hints and helper lines.
 - **Hairline** (12% Invite White) and **Strong Hairline** (22% Invite White): row dividers, and chip borders and total rules.
-- **Ink** (#17120E): text on white pills and selected controls.
+- **Ink** (#17120E): text on the amber selection highlight.
 
 ### Named Rules
 **The Painting Sets the Tone Rule.** The page ground is always the blurred hero painting under the scrim; never replace it with a flat color, a gradient of its own, or anything light.
 
-**The Two Trip Colors Rule.** Amber and lake blue only say which trip something belongs to. They never fill buttons, panels or backgrounds.
+**The Two Trip Colors Rule.** Bourbon amber and lake blue only say which trip something belongs to. They never fill buttons, panels or backgrounds; buttons use Envelope Paper, the lighter paper tone, instead.
 
 **The 4.5 Floor Rule.** Muted text sits at 68% white and the scrim starts at 66%, the minimum that keeps it at 4.5:1 over the lightest part of the painting. Don't lighten either.
 
@@ -188,11 +190,11 @@ Mostly flat, with depth from tonal layering: translucent panels over the blurred
 Soft and rounded throughout: panels 20, inputs and grouped lists 14, segmented tracks 12 with 9 segments, checkbox indicators 7, chips and primary buttons fully pill-shaped. Borders are 1 hairlines; nothing uses a thick or one-sided border.
 
 ## Components
-- **Primary pill (Submit, sticky Vote):** the one action style. Invite White fill, Ink text, 17 at 700, 54 tall (52 in the sticky bar), full width, fully rounded. Pressed: scale 0.985. Disabled: 60% opacity.
-- **City chips:** 44 tall pills in a 3-column grid with a strong hairline border; selected fills Invite White with Ink text.
-- **Segmented control (month):** a 12-radius track at 10% white with 3 padding; the selected segment fills Invite White with a small shadow.
+- **Primary pill (Submit, sticky Vote):** the one action style. Envelope Paper fill, Paper Ink text, Rye 20, 54 tall (52 in the sticky bar), full width, fully rounded. Pressed: scale 0.985. Disabled: 60% opacity.
+- **City chips:** 44 tall pills in a 3-column grid with a strong hairline border; selected fills Envelope Paper with Paper Ink text.
+- **Segmented control (month):** a 12-radius track at 10% white with 3 padding; the selected segment fills Envelope Paper with a small shadow.
 - **Panels:** Panel Smoke, a hairline border, 20 radius, 20 padding. Trip panels hold the icon (72), name and subtitle, then hairline-divided day rows. Cost panels hold a trip-colored dot before the name, line items with right-aligned tabular figures, and a bold total in the trip color above a strong hairline.
-- **Grouped option list (trip, weekends):** iOS inset-grouped rows inside one panel, 54 tall, hairline-separated. Each row has an optional 36 icon, the label and a right-side indicator (circle for one choice, rounded square for many) that fills Invite White with an Ink check when selected. Keyboard focus draws a 2 Invite White ring around the row.
+- **Grouped option list (trip, weekends):** iOS inset-grouped rows inside one panel, 54 tall, hairline-separated. Each row has an optional 36 icon, the label and a right-side indicator (circle for one choice, rounded square for many) that fills Envelope Paper with a Paper Ink check when selected. Keyboard focus draws a 2 Invite White ring around the row.
 - **Text input:** 50 tall, Panel Smoke, 14 radius, 17 text, muted placeholder; focus turns the border Invite White.
 - **Sticky Vote bar:** fixed to the bottom over a fade to the ground; slides in after the title scrolls away and hides while the vote section is on screen.
 - **Hero scroll (signature):** a full-screen sticky canvas that steps through the frames with crossfades, then pulls back to the whole painting, ending top-aligned with the title directly underneath. The canvas is transparent, so the blurred painting shows around the frame.
@@ -200,7 +202,7 @@ Soft and rounded throughout: panels 20, inputs and grouped lists 14, segmented t
 ## Do's and Don'ts
 ### Do:
 - **Do** keep the blurred painting and scrim (66% to 86%) behind every section.
-- **Do** use Invite White pills (#F7F2EA on Ink #17120E) for every action, and only for actions.
+- **Do** use Envelope Paper pills (#F0B868 with Paper Ink #2E1A0A) for every action and selected control, and only for those.
 - **Do** mark trip ownership with Bourbon Amber (#E8A057) and Lake Blue (#86BFD3) on labels, dots and totals only.
 - **Do** put new lists and choices in Panel Smoke panels with hairline rows, 14–20 radius.
 - **Do** keep touch targets at least 44 tall.
