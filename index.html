@@ -169,6 +169,8 @@
   .cost h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--trip); flex: none; }
   .lines { margin: 0; }
   .line { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; color: var(--text-2); }
+  .line.has-note { flex-wrap: wrap; row-gap: 2px; }
+  .line .line-note { flex-basis: 100%; white-space: normal; font-variant-numeric: normal; font-size: 13px; line-height: 1.4; color: var(--muted); }
   .line dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text); }
   .line.total { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line-strong); font-weight: 700; font-size: 18px; color: var(--text); }
   .trip-bourbon .line.total dd { color: var(--bourbon); }
@@ -767,16 +769,26 @@
     var lo = 0, hi = 0, html = '';
     items.forEach(function (it) {
       lo += it[1][0]; hi += it[1][1];
-      html += '<div class="line"><dt>' + it[0] + '</dt><dd>' + range(it[1]) + '</dd></div>';
+      html += '<div class="line' + (it[2] ? ' has-note' : '') + '"><dt>' + it[0] + '</dt><dd>' + range(it[1]) + '</dd>' +
+        (it[2] ? '<dd class="line-note">' + it[2] + '</dd>' : '') + '</div>';
     });
     html += '<div class="line total"><dt>Total</dt><dd>' + range([lo, hi]) + '</dd></div>';
     el.innerHTML = html;
   }
 
+  // Flight notes for the selected city, shown under the flight row.
+  var bourbonFlightNotes = {
+    Boston: 'Nonstop to Louisville or Cincinnati',
+    NYC: 'Nonstop to Louisville or Cincinnati from Newark',
+    LA: 'Nonstop to Cincinnati only (overnight flight). Louisville needs 1 stop.',
+    Chicago: 'Nonstop to Louisville or Cincinnati',
+    Montreal: 'Nonstop to Cincinnati only, but pricier. Price shown is a 1-stop to Louisville.'
+  };
+
   function renderCosts() {
     var c = state.city, m = state.month;
     renderLines(document.getElementById('bourbonLines'), [
-      ['Flights', bourbonFlights[c][m]],
+      ['Flights', bourbonFlights[c][m], bourbonFlightNotes[c]],
       ['Lodging, up to 3 nights', [250, 350]],
       ['Distillery tour + van', [300, 400]],
       ['Food and drinks', [300, 450]]
@@ -785,7 +797,7 @@
     var mtn = [];
     if (mountainFlights[c]) {
       var f = mountainFlights[c][m];
-      mtn.push(['Flight to Boston', [f, f]]);
+      mtn.push(['Flight to Boston', [f, f], 'Nonstop to Boston']);
     }
     mtn.push(['Lodging, up to 3 nights', [0, 300]]);
     mtn.push(c === 'Montreal' ? ['Gas, drive from Montreal', [60, 100]] : ['Gas, shared car', [30, 60]]);
