@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T08:54:54+00:00",
+  "title": "Design System: Eli's Bachelor Party",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#120E0B",
+        "tonalRamp": [
+          "#2B2621",
+          "#4F3E30",
+          "#725946",
+          "#98765D",
+          "#B29580",
+          "#C9B5A6",
+          "#E0D5CC",
+          "#F4F2F1"
+        ]
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Scrim",
+        "canonical": "#0E0B08",
+        "tonalRamp": [
+          "#2C2621",
+          "#51402E",
+          "#755C43",
+          "#9C7A59",
+          "#B5997D",
+          "#CBB8A4",
+          "#E1D6CB",
+          "#F4F2F0"
+        ]
+      },
+      "text": {
+        "role": "primary",
+        "displayName": "Invite White",
+        "canonical": "#F7F2EA",
+        "tonalRamp": [
+          "#30281D",
+          "#5C4623",
+          "#856533",
+          "#B18744",
+          "#C7A46B",
+          "#D8BF98",
+          "#E8DAC4",
+          "#F5F3EF"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Text",
+        "canonical": "rgba(247, 242, 234, 0.80)",
+        "tonalRamp": [
+          "#30281D",
+          "#5C4623",
+          "#856533",
+          "#B18744",
+          "#C7A46B",
+          "#D8BF98",
+          "#E8DAC4",
+          "#F5F3EF"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Text",
+        "canonical": "rgba(247, 242, 234, 0.68)",
+        "tonalRamp": [
+          "#30281D",
+          "#5C4623",
+          "#856533",
+          "#B18744",
+          "#C7A46B",
+          "#D8BF98",
+          "#E8DAC4",
+          "#F5F3EF"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel Smoke",
+        "canonical": "rgba(18, 14, 11, 0.62)",
+        "tonalRamp": [
+          "#2B2621",
+          "#4F3E30",
+          "#725946",
+          "#98765D",
+          "#B29580",
+          "#C9B5A6",
+          "#E0D5CC",
+          "#F4F2F1"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(247, 242, 234, 0.12)",
+        "tonalRamp": [
+          "#30281D",
+          "#5C4623",
+          "#856533",
+          "#B18744",
+          "#C7A46B",
+          "#D8BF98",
+          "#E8DAC4",
+          "#F5F3EF"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "rgba(247, 242, 234, 0.22)",
+        "tonalRamp": [
+          "#30281D",
+          "#5C4623",
+          "#856533",
+          "#B18744",
+          "#C7A46B",
+          "#D8BF98",
+          "#E8DAC4",
+          "#F5F3EF"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#17120E",
+        "tonalRamp": [
+          "#2B2621",
+          "#4F3E30",
+          "#725945",
+          "#98775D",
+          "#B29680",
+          "#C9B6A6",
+          "#E0D5CC",
+          "#F4F2F1"
+        ]
+      },
+      "bourbon-amber": {
+        "role": "secondary",
+        "displayName": "Bourbon Amber",
+        "canonical": "#E8A057",
+        "tonalRamp": [
+          "#362616",
+          "#70400F",
+          "#A15C16",
+          "#D77B1D",
+          "#E69A4C",
+          "#EEB881",
+          "#F5D6B7",
+          "#F8F2ED"
+        ]
+      },
+      "lake-blue": {
+        "role": "secondary",
+        "displayName": "Lake Blue",
+        "canonical": "#86BFD3",
+        "tonalRamp": [
+          "#1C2B30",
+          "#224E5E",
+          "#317087",
+          "#4196B4",
+          "#69B0C9",
+          "#96C8D9",
+          "#C3DFE9",
+          "#EFF4F6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Trip names in trip and cost panels."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The line under the title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Intro and itinerary text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form group labels, day names, chip and button text."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Notes and helper lines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "segment-lift",
+        "value": "0 1px 4px rgba(0, 0, 0, 0.25)",
+        "purpose": "Selected segment in a segmented control."
+      },
+      {
+        "name": "floating-pill",
+        "value": "0 6px 20px rgba(0, 0, 0, 0.35)",
+        "purpose": "The sticky Vote pill."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-change",
+        "value": "0.15s ease",
+        "purpose": "Chip, segment and indicator color changes."
+      },
+      {
+        "name": "bar-slide",
+        "value": "0.3s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Sticky Vote bar sliding in and out; off with reduced motion."
+      },
+      {
+        "name": "hint-fade",
+        "value": "0.4s ease",
+        "purpose": "Scroll hint fading out once scrolling starts."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action style: Submit and the sticky Vote button.",
+      "html": "<button class=\"ds-pill\">Submit</button>",
+      "css": ".ds-pill{width:100%;min-height:54px;border:0;border-radius:999px;background:#F7F2EA;color:#17120E;font:700 17px/1 -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;cursor:pointer}.ds-pill:hover{background:#FFFFFF}.ds-pill:focus-visible{outline:2px solid #F7F2EA;outline-offset:2px}.ds-pill:active{transform:scale(0.985)}"
+    },
+    {
+      "name": "City Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Single-choice city picker chips in a 3-column grid.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Boston</button><button class=\"ds-chip\" aria-pressed=\"false\">NYC</button><button class=\"ds-chip\" aria-pressed=\"false\">LA</button></div>",
+      "css": ".ds-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#120E0B;padding:12px}.ds-chip{min-height:44px;border-radius:999px;border:1px solid rgba(247,242,234,0.22);background:transparent;color:#F7F2EA;font:600 15px -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;cursor:pointer;transition:background-color .15s ease,color .15s ease}.ds-chip:hover{border-color:rgba(247,242,234,0.5)}.ds-chip:focus-visible{outline:2px solid #F7F2EA;outline-offset:2px}.ds-chip[aria-pressed=true]{background:#F7F2EA;color:#17120E;border-color:#F7F2EA}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented-track",
+      "description": "Two-option switch for month and Yes/No.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-btn\" aria-pressed=\"true\">June</button><button class=\"ds-seg-btn\" aria-pressed=\"false\">July 4th</button></div>",
+      "css": ".ds-seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;border-radius:12px;background:#2A2420}.ds-seg-btn{min-height:40px;border:0;border-radius:9px;background:transparent;color:#F7F2EA;font:600 15px -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;cursor:pointer}.ds-seg-btn:hover{background:rgba(247,242,234,0.06)}.ds-seg-btn:focus-visible{outline:2px solid #F7F2EA;outline-offset:2px}.ds-seg-btn[aria-pressed=true]{background:#F7F2EA;color:#17120E;box-shadow:0 1px 4px rgba(0,0,0,0.25)}"
+    },
+    {
+      "name": "Cost Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Price breakdown for one trip with a trip-colored total.",
+      "html": "<div class=\"ds-cost\"><h3 class=\"ds-cost-h\">Bourbon Trail</h3><div class=\"ds-line\"><span>Flights</span><span>$490–590</span></div><div class=\"ds-line\"><span>Food and drinks</span><span>$300–450</span></div><div class=\"ds-line ds-total\"><span>Total</span><span>$1,340–1,790</span></div></div>",
+      "css": ".ds-cost{background:#1C1612;border:1px solid rgba(247,242,234,0.12);border-radius:20px;padding:20px;color:#F7F2EA;font:16px/1.5 -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif}.ds-cost-h{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:21px;font-weight:700;letter-spacing:-0.015em}.ds-cost-h::before{content:'';width:10px;height:10px;border-radius:50%;background:#E8A057}.ds-line{display:flex;justify-content:space-between;padding:9px 0;color:rgba(247,242,234,0.8);font-variant-numeric:tabular-nums}.ds-line span:last-child{color:#F7F2EA}.ds-total{margin-top:6px;padding-top:14px;border-top:1px solid rgba(247,242,234,0.22);font-weight:700;font-size:18px;color:#F7F2EA}.ds-total span:last-child{color:#E8A057}"
+    },
+    {
+      "name": "Grouped Option List",
+      "kind": "custom",
+      "refersTo": "option-row",
+      "description": "iOS-style inset grouped choice rows with a right-side indicator.",
+      "html": "<div class=\"ds-group\"><label class=\"ds-opt\"><input type=\"radio\" name=\"t\" checked><span class=\"ds-lbl\">Mountains</span><span class=\"ds-ind\"></span></label><label class=\"ds-opt\"><input type=\"radio\" name=\"t\"><span class=\"ds-lbl\">Either works</span><span class=\"ds-ind\"></span></label></div>",
+      "css": ".ds-group{background:#1C1612;border:1px solid rgba(247,242,234,0.12);border-radius:14px;overflow:hidden;color:#F7F2EA;font:550 16px -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif}.ds-opt{position:relative;display:flex;align-items:center;gap:14px;min-height:54px;padding:10px 16px;cursor:pointer}.ds-opt+.ds-opt{border-top:1px solid rgba(247,242,234,0.12)}.ds-opt:hover{background:rgba(247,242,234,0.04)}.ds-opt input{position:absolute;opacity:0}.ds-lbl{flex:1}.ds-ind{width:24px;height:24px;border-radius:50%;border:2px solid rgba(247,242,234,0.22);display:grid;place-items:center}.ds-ind::after{content:'';width:10px;height:6px;margin-top:-2px;border-left:2.5px solid #17120E;border-bottom:2.5px solid #17120E;transform:rotate(-45deg);opacity:0}.ds-opt input:checked~.ds-ind{background:#F7F2EA;border-color:#F7F2EA}.ds-opt input:checked~.ds-ind::after{opacity:1}.ds-opt:has(input:focus-visible){outline:2px solid #F7F2EA;outline-offset:-2px;border-radius:14px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Name field.",
+      "html": "<input class=\"ds-input\" placeholder=\"First and last\">",
+      "css": ".ds-input{width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid rgba(247,242,234,0.12);background:#1C1612;color:#F7F2EA;font:17px -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif}.ds-input::placeholder{color:rgba(247,242,234,0.68)}.ds-input:hover{border-color:rgba(247,242,234,0.22)}.ds-input:focus{outline:none;border-color:#F7F2EA}"
+    },
+    {
+      "name": "Trip Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A trip's listing: icon, name, subtitle and itinerary rows.",
+      "html": "<div class=\"ds-trip\"><div class=\"ds-trip-head\"><span class=\"ds-icon\"></span><div><h3>Mountains</h3><p>2–3 hrs from Boston · Thu–Sun</p></div></div><div class=\"ds-day\"><b>Fri</b><span>Everyone arrives. Hike or lake.</span></div><div class=\"ds-day\"><b>Sat</b><span>Lake or golf. Big dinner at the house.</span></div></div>",
+      "css": ".ds-trip{background:#1C1612;border:1px solid rgba(247,242,234,0.12);border-radius:20px;padding:20px;color:#F7F2EA;font:16px/1.5 -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif}.ds-trip-head{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid rgba(247,242,234,0.12)}.ds-icon{width:72px;height:72px;border-radius:12px;background:#2A2420}.ds-trip h3{margin:0;font-size:21px;font-weight:700;letter-spacing:-0.015em}.ds-trip p{margin:3px 0 0;font-size:15px;color:rgba(247,242,234,0.68)}.ds-day{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(247,242,234,0.12)}.ds-day:last-child{border-bottom:0;padding-bottom:0}.ds-day b{color:#86BFD3;font-weight:650;font-size:15px}.ds-day span{color:rgba(247,242,234,0.8)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Invite, Done Right",
+    "overview": "The page is the familiar party invite, built to the polish of Apple Invites and an Airbnb listing rather than reinvented. The event's own painting sets the mood: a blurred, darkened copy of it sits behind everything, so the whole page takes its warmth from the art. Detail sections read like a listing (an itinerary, a clean price breakdown), and the vote reads like an iOS settings form.\n\nEnergy comes from the hero scroll and the painting, not from decoration. Everything after the hero is calm, legible and quick on a phone, because friends need to read costs and vote in a minute. Confirmed rejections: anything corporate, cheesy party decoration, matchup clichés, and style that gets in the way on a phone.",
+    "keyCharacteristics": [
+      "Painting-tinted dark ground under a scrim, never a flat or light background.",
+      "System sans: heavy and tightly tracked at display sizes, plain at text sizes.",
+      "Rounded translucent-dark panels with hairline rows.",
+      "One action color: near-white pills with dark text.",
+      "Trip colors mark ownership only: day labels, total figures, dots."
+    ],
+    "rules": [
+      {
+        "name": "The Painting Sets the Tone Rule",
+        "body": "The page ground is always the blurred hero painting under the scrim; never replace it with a flat color, a gradient of its own, or anything light.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Trip Colors Rule",
+        "body": "Amber and lake blue only say which trip something belongs to. They never fill buttons, panels or backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The 4.5 Floor Rule",
+        "body": "Muted text sits at 68% white and the scrim starts at 66%, the minimum that keeps it at 4.5:1 over the lightest part of the painting. Don't lighten either.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** keep the blurred painting and scrim (66% to 86%) behind every section.",
+      "**Do** use Invite White pills (#F7F2EA on Ink #17120E) for every action, and only for actions.",
+      "**Do** mark trip ownership with Bourbon Amber (#E8A057) and Lake Blue (#86BFD3) on labels, dots and totals only.",
+      "**Do** put new lists and choices in Panel Smoke panels with hairline rows, 14–20 radius.",
+      "**Do** keep touch targets at least 44 tall."
+    ],
+    "donts": [
+      "**Don't** use cream, light or flat backgrounds.",
+      "**Don't** add party decoration (confetti, neon, emoji icons) or versus framing.",
+      "**Don't** fill buttons or panels with a trip color.",
+      "**Don't** add thick or one-sided accent borders to rounded panels.",
+      "**Don't** drop muted text below 68% white or lighten the scrim."
+    ]
+  }
+}
