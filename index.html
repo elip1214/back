@@ -245,9 +245,128 @@
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   }
   @media (prefers-reduced-motion: reduce) { .vote-bar { transition: none; } }
+
+  /* ---------- Name gate and envelope ---------- */
+  .gate { display: none; }
+  .js.gated, .js.gated body { overflow: hidden; }
+  .js.gated .gate {
+    display: grid; place-items: center;
+    position: fixed; inset: 0; z-index: 50; padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(14, 11, 8, 0.72), rgba(14, 11, 8, 0.86)), url("images/backdrop.jpg") center / cover no-repeat, #120E0B;
+    transition: opacity 0.7s ease;
+  }
+  .gate.leaving { opacity: 0; pointer-events: none; }
+  .gate-form, .env-stage { grid-area: 1 / 1; }
+  .gate-form { width: 100%; max-width: 360px; gap: 14px; text-align: center; transition: opacity 0.35s ease, transform 0.35s ease; }
+  .gate-title { display: block; font-family: var(--font-display); font-size: 30px; line-height: 1.2; text-wrap: balance; margin-bottom: 10px; }
+  .gate-form input[type="text"] { text-align: center; font-size: 19px; }
+  .gate-error { font-size: 15px; font-weight: 600; color: var(--text); }
+  .gate-open { margin-top: 4px; }
+  .gate.opening .gate-form { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+
+  .env-stage { --w: min(88vw, 420px); width: var(--w); visibility: hidden; }
+  .gate.opening .env-stage { visibility: visible; }
+  .env {
+    position: relative; width: var(--w); aspect-ratio: 1043 / 693;
+    opacity: 0; transform: translateY(24px) scale(0.94);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+    perspective: 1400px;
+  }
+  .env.in { opacity: 1; transform: none; }
+  .env.out { opacity: 0; transform: translateY(40px) scale(1.04); transition-duration: 0.7s; }
+  .env img { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+  .env-card { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1s cubic-bezier(0.6, 0, 0.2, 1); }
+  .env.flipped .env-card { transform: rotateY(180deg); }
+  .env-face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .env-back { transform: rotateY(180deg); }
+  .env-name, .env-title {
+    position: absolute; left: 8%; right: 8%; text-align: center;
+    font-family: var(--font-display); color: rgba(66, 36, 13, 0.9); line-height: 1.15;
+    text-shadow: 0 1px 0 rgba(255, 236, 200, 0.35);
+  }
+  .env-name { top: 50%; transform: translateY(-50%); font-size: calc(var(--w) * 0.12); }
+  .env-title { top: 11%; font-size: calc(var(--w) * 0.056); }
+  /* Flat copy of the back for the flap to open on, swapped in once the flip ends. */
+  .env-open { position: absolute; inset: 0; visibility: hidden; }
+  .env.flat .env-card { visibility: hidden; }
+  .env.flat .env-open { visibility: visible; }
+  .flap { position: absolute; inset: 0; transform-origin: 50% 0; transform: perspective(900px) rotateX(0deg); }
+  .flap .flap-in { opacity: 0; }
+  .env.open .flap { animation: flap-open 0.8s cubic-bezier(0.45, 0, 0.2, 1) forwards; }
+  .env.open .flap-out { animation: flap-front 0.8s forwards; }
+  .env.open .flap-in { animation: flap-back 0.8s forwards; }
+  @keyframes flap-open { to { transform: perspective(900px) rotateX(180deg); } }
+  @keyframes flap-front { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes flap-back { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+  .reduced .env-card { transition: none; }
+  .reduced .env, .reduced .gate-form { transition: opacity 0.4s ease; transform: none; }
+  .reduced .env.out { transform: none; }
 </style>
+<script>
+  /* ---------- Guest list ----------
+     The name each friend types to get in. Matching ignores capitals and accents,
+     and a first name alone also works. Add one entry per person. */
+  var GUESTS = [
+    'Eli'
+  ];
+
+  (function () {
+    function norm(s) {
+      return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/[^a-z\s'-]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    // Returns the name to write on the envelope, or null if it isn't on the list.
+    window.findGuest = function (typed) {
+      var t = norm(typed);
+      if (!t) return null;
+      for (var i = 0; i < GUESTS.length; i++) {
+        var full = GUESTS[i].trim(), n = norm(full), first = full.split(/\s+/)[0];
+        if (t === n) return full;
+        if (t === norm(first)) return first;
+      }
+      return null;
+    };
+    var root = document.documentElement;
+    root.classList.add('js');
+    try {
+      if (window.findGuest(localStorage.getItem('bp-guest'))) root.classList.add('let-in');
+    } catch (e) {}
+    if (!root.classList.contains('let-in')) root.classList.add('gated');
+  })();
+</script>
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <form class="gate-form" id="gateForm" novalidate>
+    <label class="gate-title" id="gateTitle" for="guestName">Please enter your name</label>
+    <input type="text" id="guestName" autocomplete="given-name" autocapitalize="words" spellcheck="false" autofocus>
+    <p class="gate-error" id="gateError" role="alert" hidden>That name isn't on the list.</p>
+    <button type="submit" class="submit gate-open">Open</button>
+  </form>
+  <div class="env-stage" aria-hidden="true">
+    <div class="env" id="env">
+      <div class="env-card">
+        <div class="env-face env-front">
+          <img src="images/envelope/envelope-front.webp" alt="">
+          <span class="env-name" id="envName"></span>
+        </div>
+        <div class="env-face env-back">
+          <img src="images/envelope/envelope-body.webp" alt="">
+          <img src="images/envelope/envelope-flap.webp" alt="">
+          <span class="env-title">Eli's Bachelor Party</span>
+        </div>
+      </div>
+      <div class="env-open">
+        <img src="images/envelope/envelope-body.webp" alt="">
+        <div class="flap">
+          <div class="flap-out"><img src="images/envelope/envelope-flap.webp" alt=""><span class="env-title">Eli's Bachelor Party</span></div>
+          <img class="flap-in" src="images/envelope/envelope-flap-inside.webp" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="backdrop" aria-hidden="true"></div>
 <div class="page">
 
@@ -699,6 +818,69 @@
       voteVisible = entries[0].isIntersecting; syncBar();
     }, { rootMargin: '0px 0px -30% 0px' }).observe(voteSection);
   }
+})();
+</script>
+<script>
+/* ---------- Name gate: name, envelope front, flip to the back, open ---------- */
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('gated')) return;
+  var gate = document.getElementById('gate');
+  var form = document.getElementById('gateForm');
+  var input = document.getElementById('guestName');
+  var error = document.getElementById('gateError');
+  var env = document.getElementById('env');
+  var nameEl = document.getElementById('envName');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) gate.classList.add('reduced');
+  var timers = [], finished = false;
+
+  input.addEventListener('input', function () { error.hidden = true; });
+
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function finish() {
+    if (finished) return;
+    finished = true;
+    timers.forEach(clearTimeout);
+    env.classList.add('out');
+    gate.classList.add('leaving');
+    setTimeout(function () {
+      root.classList.remove('gated');
+      gate.remove();
+      window.scrollTo(0, 0);
+    }, 700);
+  }
+  function fitName() {
+    var size = parseFloat(getComputedStyle(nameEl).fontSize);
+    while (nameEl.scrollWidth > nameEl.clientWidth && size > 14) {
+      size -= 1; nameEl.style.fontSize = size + 'px';
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var guest = window.findGuest(input.value);
+    if (!guest) { error.hidden = false; input.focus(); return; }
+    try { localStorage.setItem('bp-guest', guest); } catch (err) {}
+    input.blur();
+    nameEl.textContent = guest;
+    gate.classList.add('opening');
+    gate.addEventListener('click', function (ev) { if (ev.target.closest('.env-stage')) finish(); });
+    requestAnimationFrame(function () {
+      fitName();
+      env.classList.add('in');
+      if (reduced) {
+        // Crossfade instead of flipping.
+        at(1600, function () { env.classList.add('flipped', 'flat'); });
+        at(3000, finish);
+        return;
+      }
+      at(1700, function () { env.classList.add('flipped'); });           // turn it over
+      at(2750, function () { env.classList.add('flat'); });              // flip done
+      at(3800, function () { env.classList.add('open'); });              // lift the flap
+      at(4800, finish);                                                  // into the page
+    });
+  });
 })();
 </script>
 </body>
