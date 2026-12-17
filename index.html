@@ -255,7 +255,7 @@
     background: linear-gradient(180deg, rgba(14, 11, 8, 0.72), rgba(14, 11, 8, 0.86)), url("images/backdrop.jpg") center / cover no-repeat, #120E0B;
     transition: opacity 0.7s ease;
   }
-  .gate.leaving { opacity: 0; pointer-events: none; }
+  .gate.leaving { opacity: 0; pointer-events: none; transition-duration: 0.5s; }
   .gate-form, .env-stage { grid-area: 1 / 1; }
   .gate-form { width: 100%; max-width: 360px; gap: 14px; text-align: center; transition: opacity 0.35s ease, transform 0.35s ease; }
   .gate-title { display: block; font-family: var(--font-display); font-size: 30px; line-height: 1.2; text-wrap: balance; margin-bottom: 10px; }
@@ -291,12 +291,33 @@
   .env-open { position: absolute; inset: 0; visibility: hidden; }
   .env.flat .env-card { visibility: hidden; }
   .env.flat .env-open { visibility: visible; }
-  .flap { position: absolute; inset: 0; transform-origin: 50% 0; transform: perspective(900px) rotateX(0deg); }
+  .flap { position: absolute; inset: 0; z-index: 4; transform-origin: 50% 0; transform: perspective(900px) rotateX(0deg); }
+  .eo-body { z-index: 1; }
+  .eo-pocket { z-index: 3; }
+  /* The photo, tucked in the envelope like a letter, between the back and the flaps. */
+  .letter {
+    position: absolute; z-index: 2; left: 6%; width: 88%; top: 9%; height: 84%;
+    border-radius: 3px; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.95s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .letter img { object-fit: cover; }
+  .env.rise .letter { transform: translateY(-92%); }
+  /* The photo leaves the envelope and grows into the hero's first frame. */
+  .photo-fly {
+    position: fixed; z-index: 60; overflow: hidden; border-radius: 3px; pointer-events: none;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    transition: left 0.95s cubic-bezier(0.65, 0, 0.25, 1), top 0.95s cubic-bezier(0.65, 0, 0.25, 1),
+      width 0.95s cubic-bezier(0.65, 0, 0.25, 1), height 0.95s cubic-bezier(0.65, 0, 0.25, 1),
+      border-radius 0.95s ease, box-shadow 0.95s ease, opacity 0.3s ease;
+  }
+  .photo-fly img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .photo-fly.landed { border-radius: 0; box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
   .flap .flap-in { opacity: 0; }
   .env.open .flap { animation: flap-open 0.8s cubic-bezier(0.45, 0, 0.2, 1) forwards; }
   .env.open .flap-out { animation: flap-front 0.8s forwards; }
   .env.open .flap-in { animation: flap-back 0.8s forwards; }
-  @keyframes flap-open { to { transform: perspective(900px) rotateX(180deg); } }
+  /* Once past upright, the open flap drops behind the photo. */
+  @keyframes flap-open { 0%, 49.9% { z-index: 4; } 50% { z-index: 0; } 100% { z-index: 0; transform: perspective(900px) rotateX(180deg); } }
   @keyframes flap-front { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
   @keyframes flap-back { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
   .reduced .env-card { transition: none; }
@@ -358,7 +379,9 @@
         </div>
       </div>
       <div class="env-open">
-        <img src="images/envelope/envelope-body.webp" alt="">
+        <img class="eo-body" src="images/envelope/envelope-body.webp" alt="">
+        <div class="letter" id="letter"><img src="images/frames/frame-01.jpg" alt=""></div>
+        <img class="eo-pocket" src="images/envelope/envelope-pocket.webp" alt="">
         <div class="flap">
           <div class="flap-out"><img src="images/envelope/envelope-flap.webp" alt=""><span class="env-title">Eli's Bachelor Party</span></div>
           <img class="flap-in" src="images/envelope/envelope-flap-inside.webp" alt="">
@@ -849,7 +872,36 @@
       gate.remove();
       window.scrollTo(0, 0);
     }, 700);
+    // The page's own first frame is underneath now; let the flown photo go.
+    if (fly) setTimeout(function () {
+      fly.style.opacity = '0';
+      setTimeout(function () { fly.remove(); }, 350);
+    }, 750);
   }
+  // Photo out of the envelope, grown to exactly where the hero draws its first frame.
+  var fly = null;
+  function land() {
+    if (finished) return;
+    var letter = document.getElementById('letter');
+    var canvas = document.getElementById('heroCanvas');
+    var img = letter.querySelector('img');
+    var lr = letter.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+    var nw = img.naturalWidth || 788, nh = img.naturalHeight || 1402;
+    var k = Math.min(cr.width / nw, cr.height / nh), w = nw * k, h = nh * k;
+    fly = document.createElement('div');
+    fly.className = 'photo-fly';
+    fly.innerHTML = '<img src="' + img.getAttribute('src') + '" alt="">';
+    function place(x, y, ww, hh) { fly.style.left = x + 'px'; fly.style.top = y + 'px'; fly.style.width = ww + 'px'; fly.style.height = hh + 'px'; }
+    place(lr.left, lr.top, lr.width, lr.height);
+    document.body.appendChild(fly);
+    letter.style.visibility = 'hidden';
+    fly.getBoundingClientRect();
+    place(cr.left + (cr.width - w) / 2, cr.top + (cr.height - h) / 2, w, h);
+    fly.classList.add('landed');
+    env.classList.add('out');
+    setTimeout(finish, 900);   // hand off once the photo covers the hero's frame
+  }
+
   function fitName() {
     var size = parseFloat(getComputedStyle(nameEl).fontSize);
     while (nameEl.scrollWidth > nameEl.clientWidth && size > 14) {
@@ -875,10 +927,11 @@
         at(3000, finish);
         return;
       }
-      at(1700, function () { env.classList.add('flipped'); });           // turn it over
-      at(2750, function () { env.classList.add('flat'); });              // flip done
-      at(3800, function () { env.classList.add('open'); });              // lift the flap
-      at(4800, finish);                                                  // into the page
+      at(1500, function () { env.classList.add('flipped'); });           // turn it over
+      at(2550, function () { env.classList.add('flat'); });              // flip done
+      at(3150, function () { env.classList.add('open'); });              // lift the flap
+      at(3700, function () { env.classList.add('rise'); });              // photo slides out
+      at(4750, land);                                                    // and becomes the page
     });
   });
 })();
