@@ -90,7 +90,7 @@
 
   .title { padding-top: 22px; }
   .title h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
-  .letter { margin-top: 16px; color: var(--text-2); font-size: 17px; line-height: 1.5; }
+  .letter { margin-top: 16px; color: var(--text-2); font-size: 16px; line-height: 1.5; }
   .letter p { text-wrap: pretty; }
   .letter p + p, .letter h2 + p, .letter p + h2, .letter ol { margin-top: 12px; }
   .letter p + h2, .letter ol + h2 { margin-top: 24px; }
@@ -99,7 +99,17 @@
   .letter li { display: grid; grid-template-columns: 22px 1fr; }
   .letter li + li { margin-top: 4px; }
   .letter .mark { font-weight: 700; }
-  .letter .see { margin-top: 24px; color: var(--text); font-weight: 600; }
+  .letter .see { margin-top: 20px; }
+  .letter .see a {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    color: var(--text); font-weight: 600;
+    text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 4px;
+  }
+  .letter .see a::after {
+    content: ""; width: 7px; height: 7px; margin-top: -4px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+  }
+  #trips { scroll-margin-top: 16px; }
 
   h2 + .trip { margin-top: 18px; }
 
@@ -140,7 +150,7 @@
     margin: 12px 0 22px; padding: 3px;
     background: rgba(247, 242, 234, 0.10); border-radius: 12px;
   }
-  .segmented .pick { min-height: 40px; border: 0; border-radius: 9px; }
+  .segmented .pick { min-height: 44px; border: 0; border-radius: 9px; }
   .segmented .pick[aria-pressed="true"] { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
 
   .cost { padding: 20px; }
@@ -199,7 +209,7 @@
   .option input:checked ~ .indicator::after { opacity: 1; }
   .option:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: -2px; border-radius: 14px; }
   .segmented.answer { margin: 0; }
-  .segmented.answer .option { justify-content: center; min-height: 42px; padding: 0; border-radius: 9px; border: 0; }
+  .segmented.answer .option { justify-content: center; min-height: 44px; padding: 0; border-radius: 9px; border: 0; }
   .segmented.answer .option .label { flex: none; font-weight: 600; font-size: 15px; }
   .segmented.answer .option:has(input:checked) { background: var(--text); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
 
@@ -211,6 +221,7 @@
   }
   .submit:active { transform: scale(0.985); }
   .submit:disabled { opacity: 0.6; }
+  .send-error { margin-top: -6px; text-align: center; font-size: 15px; font-weight: 600; color: var(--text); text-wrap: balance; }
   .questions { text-align: center; font-size: 14px; color: var(--muted); margin-top: 18px; }
   .thanks { padding: 28px 20px; text-align: center; font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.015em; }
 
@@ -255,11 +266,11 @@
         <li><span class="mark bourbon">a.</span><span>Kentucky for Bourbon trail tour</span></li>
         <li><span class="mark mountains">b.</span><span>New Hampshire for northeast mountains</span></li>
       </ol>
-      <p class="see">See a preview of the two below</p>
+      <p class="see"><a href="#trips">See a preview of the two below</a></p>
     </div>
   </section>
 
-  <section>
+  <section id="trips">
     <h2>The two trips</h2>
 
     <article class="panel trip trip-bourbon">
@@ -296,7 +307,7 @@
     </article>
   </section>
 
-  <section>
+  <section id="costs">
     <h2>What it costs you</h2>
     <p class="picker-label">Where are you coming from?</p>
     <div class="chips" id="cities">
@@ -378,6 +389,7 @@
         </fieldset>
 
         <button type="submit" class="submit" id="submitBtn">Submit</button>
+        <p class="send-error" id="sendError" role="alert" hidden>That didn't send. Check your signal and try again.</p>
       </form>
     </div>
     <p class="questions">Questions? Text Eli.</p>
@@ -633,6 +645,7 @@
   var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSckJ8D0ZzuCB4RW2yfKw7o1Jr296VAazHaX3oBnb7pu4sYJjg/formResponse';
   var form = document.getElementById('voteForm');
   var emailInput = document.getElementById('email');
+  var sendError = document.getElementById('sendError');
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   // Empty or malformed email shows "Add a valid email." in the browser's
@@ -665,30 +678,30 @@
 
     var btn = document.getElementById('submitBtn');
     btn.disabled = true;
+    sendError.hidden = true;
 
     function done() {
       document.getElementById('voteArea').innerHTML = '<p class="panel thanks">Thanks, got your vote.</p>';
     }
     // no-cors hides Google's response; a rejection means the request never went out.
     fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: body })
-      .then(done, function () { btn.disabled = false; });
+      .then(done, function () { btn.disabled = false; sendError.hidden = false; });
   });
 
   /* ---------- Sticky vote button ---------- */
-  // Shows once the hero is passed; hides while the vote section is on screen.
+  // Shows once the cost section's heading has scrolled off the top; hides while the vote section is on screen.
   var voteBar = document.getElementById('voteBar');
   var voteSection = document.getElementById('vote');
-  var titleEl = document.querySelector('.title');
-  var pastHero = false, voteVisible = false;
-  function syncBar() { voteBar.classList.toggle('show', pastHero && !voteVisible); }
+  var costsHead = document.querySelector('#costs h2');
+  var pastCosts = false, voteVisible = false;
+  function syncBar() { voteBar.classList.toggle('show', pastCosts && !voteVisible); }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        // Past the hero once the title block has scrolled off the top.
-        if (en.target === titleEl) pastHero = !en.isIntersecting && en.boundingClientRect.top < 0;
-      });
+      var en = entries[0];
+      // The root reaches far below the screen, so the heading leaves it only by passing the top, even on a jump.
+      pastCosts = !en.isIntersecting;
       syncBar();
-    }).observe(titleEl);
+    }, { rootMargin: '0px 0px 100000px 0px' }).observe(costsHead);
     new IntersectionObserver(function (entries) {
       voteVisible = entries[0].isIntersecting; syncBar();
     }, { rootMargin: '0px 0px -30% 0px' }).observe(voteSection);
