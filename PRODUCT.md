@@ -35,7 +35,7 @@ A one-page site that helps Eli choose between two bachelor party trips (Bourbon 
 - Name: "Eli's Bachelor Party". Voice: Eli's own, plain and first person ("help me choose", "Questions? Text Eli.").
 - `bachelor-party-site-brief-2.md` is the binding spec. Its copy is used word for word; no taglines, intros or extra text.
 - Ask Eli before changing anything about the design or content.
-- The brief's visual spec is binding: its dark palette with a trip color each (amber for Bourbon Trail, lake blue for Mountains), Rye and Inter, card and spacing values. No cream or light backgrounds.
+- The look was redesigned with Eli's approval in December 2026 and is recorded in `DESIGN.md`; it replaces the brief's original visual spec. No cream or light backgrounds.
 
 ## Evidence on Hand
 
