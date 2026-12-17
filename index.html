@@ -295,13 +295,13 @@
   .eo-body { z-index: 1; }
   .eo-pocket { z-index: 3; }
   /* The photo, tucked in the envelope like a letter, between the back and the flaps. */
-  .letter {
+  .env-photo {
     position: absolute; z-index: 2; left: 6%; width: 88%; top: 9%; height: 84%;
     border-radius: 3px; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     transition: transform 0.95s cubic-bezier(0.3, 0, 0.2, 1);
   }
-  .letter img { object-fit: cover; }
-  .env.rise .letter { transform: translateY(-92%); }
+  .env-photo img { object-fit: cover; }
+  .env.rise .env-photo { transform: translateY(-92%); }
   /* The photo leaves the envelope and grows into the hero's first frame. */
   .photo-fly {
     position: fixed; z-index: 60; overflow: hidden; border-radius: 3px; pointer-events: none;
@@ -392,7 +392,7 @@
       </div>
       <div class="env-open">
         <img class="eo-body" src="images/envelope/envelope-body.webp" alt="">
-        <div class="letter" id="letter"><img src="images/frames/frame-01.jpg" alt=""></div>
+        <div class="env-photo" id="envPhoto"><img src="images/frames/frame-01.jpg" alt=""></div>
         <img class="eo-pocket" src="images/envelope/envelope-pocket.webp" alt="">
         <div class="flap">
           <div class="flap-out"><img src="images/envelope/envelope-flap.webp" alt=""><span class="env-title">Eli's Bachelor Party</span></div>
@@ -869,7 +869,7 @@
   var error = document.getElementById('gateError');
   var env = document.getElementById('env');
   var nameEl = document.getElementById('envName');
-  var letter = document.getElementById('letter');
+  var photo = document.getElementById('envPhoto');
   var replay = document.getElementById('replay');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) gate.classList.add('reduced');
@@ -890,7 +890,7 @@
   function reset() {
     gate.classList.remove('opening', 'leaving');
     env.className = 'env';
-    letter.style.visibility = '';
+    photo.style.visibility = '';
     nameEl.style.fontSize = '';
   }
 
@@ -920,8 +920,8 @@
   function land() {
     if (finished) return;
     var canvas = document.getElementById('heroCanvas');
-    var img = letter.querySelector('img');
-    var lr = letter.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+    var img = photo.querySelector('img');
+    var lr = photo.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
     var nw = img.naturalWidth || 788, nh = img.naturalHeight || 1402;
     var k = Math.min(cr.width / nw, cr.height / nh), w = nw * k, h = nh * k;
     fly = document.createElement('div');
@@ -930,7 +930,7 @@
     function place(x, y, ww, hh) { fly.style.left = x + 'px'; fly.style.top = y + 'px'; fly.style.width = ww + 'px'; fly.style.height = hh + 'px'; }
     place(lr.left, lr.top, lr.width, lr.height);
     document.body.appendChild(fly);
-    letter.style.visibility = 'hidden';
+    photo.style.visibility = 'hidden';
     fly.getBoundingClientRect();
     place(cr.left + (cr.width - w) / 2, cr.top + (cr.height - h) / 2, w, h);
     fly.classList.add('landed');
