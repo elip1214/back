@@ -90,10 +90,18 @@
 
   .title { padding-top: 22px; }
   .title h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
-  .title .sub { font-size: 18px; color: var(--text-2); margin-top: 12px; line-height: 1.4; }
-  .title .note { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .letter { margin-top: 16px; color: var(--text-2); font-size: 17px; line-height: 1.5; }
+  .letter p { text-wrap: pretty; }
+  .letter p + p, .letter h2 + p, .letter p + h2, .letter ol { margin-top: 12px; }
+  .letter p + h2, .letter ol + h2 { margin-top: 24px; }
+  .letter h2 { font-family: var(--font); font-size: 15px; font-weight: 650; letter-spacing: 0; line-height: 1.4; color: var(--text); margin-bottom: 0; }
+  .letter ol { list-style: none; padding: 0; margin-bottom: 0; }
+  .letter li { display: grid; grid-template-columns: 22px 1fr; }
+  .letter li + li { margin-top: 4px; }
+  .letter .mark { font-weight: 700; }
+  .letter .see { margin-top: 24px; color: var(--text); font-weight: 600; }
 
-  .intro { color: var(--text-2); margin-bottom: 22px; text-wrap: pretty; }
+  h2 + .trip { margin-top: 18px; }
 
   .panel {
     background: var(--panel);
@@ -153,14 +161,14 @@
   form { display: grid; gap: 26px; }
   .field-label { display: block; font-weight: 650; font-size: 15px; margin: 0 0 8px 4px; padding: 0; }
   .field-label .muted { font-weight: 400; }
-  input[type="text"] {
+  input[type="text"], input[type="email"] {
     -webkit-appearance: none; appearance: none;
     width: 100%; min-height: 50px; padding: 0 16px;
     border-radius: 14px; border: 1px solid var(--line);
     background: var(--panel); color: var(--text); font: inherit; font-size: 17px;
   }
-  input[type="text"]::placeholder { color: var(--muted); }
-  input[type="text"]:focus { outline: none; border-color: var(--text); }
+  input[type="text"]::placeholder, input[type="email"]::placeholder { color: var(--muted); }
+  input[type="text"]:focus, input[type="email"]:focus { outline: none; border-color: var(--text); }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   legend { padding: 0; }
   .group { border-radius: 14px; overflow: hidden; }
@@ -238,13 +246,21 @@
 
   <section class="title">
     <h1>Eli's Bachelor Party</h1>
-    <p class="sub">Two options for the bachelor party, help me choose.</p>
-    <p class="note">Vote at the end.</p>
+    <div class="letter">
+      <p>Absolutely stoked and can’t wait to celebrate with you all at my bachelor party. I am sending this out to help decide on weekend and location. Not a democratic process, ultimately I’ll just pick based on the answers. Tried to give you a sense of what the weekend would look like with the two different options below.</p>
+      <h2>The weekends:</h2>
+      <p>The potential weekends are June&nbsp;3–6, June&nbsp;10–13, July&nbsp;2–5. I’ll be going out for 3&nbsp;nights, and since the 4th of July holiday is observed on Monday, that weekend would be Fri–Mon, vs Thu–Sun for the others.</p>
+      <h2>The places:</h2>
+      <ol>
+        <li><span class="mark bourbon">a.</span><span>Kentucky for Bourbon trail tour</span></li>
+        <li><span class="mark mountains">b.</span><span>New Hampshire for northeast mountains</span></li>
+      </ol>
+      <p class="see">See a preview of the two below</p>
+    </div>
   </section>
 
   <section>
     <h2>The two trips</h2>
-    <p class="intro">June weekends run Thursday to Sunday. Thursday is optional: come early for a longer trip, or arrive Friday, when most activities start. July 4th weekend runs Friday to Monday.</p>
 
     <article class="panel trip trip-bourbon">
       <div class="trip-head">
@@ -313,6 +329,11 @@
         <div>
           <label class="field-label" for="name">Your name</label>
           <input type="text" id="name" name="name" placeholder="First and last" autocomplete="name" required>
+        </div>
+
+        <div>
+          <label class="field-label" for="email">Your email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
         </div>
 
         <fieldset>
@@ -611,16 +632,30 @@
   /* ---------- Vote ---------- */
   var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSckJ8D0ZzuCB4RW2yfKw7o1Jr296VAazHaX3oBnb7pu4sYJjg/formResponse';
   var form = document.getElementById('voteForm');
+  var emailInput = document.getElementById('email');
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Empty or malformed email shows "Add a valid email." in the browser's
+  // validation message, the same place the name field's message appears.
+  function checkEmail() {
+    emailInput.setCustomValidity(EMAIL_RE.test(emailInput.value.trim()) ? '' : 'Add a valid email.');
+  }
+  emailInput.addEventListener('input', checkEmail);
+  checkEmail();
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = form.elements.name.value.trim();
     var trip = form.querySelector('input[name="trip"]:checked');
     if (!name) { form.elements.name.value = ''; form.reportValidity(); return; }
+    checkEmail();
+    if (!emailInput.checkValidity()) { form.reportValidity(); return; }
+    var email = emailInput.value.trim();
     if (!trip) { form.reportValidity(); return; }
 
     var body = new URLSearchParams();
     body.append('entry.845448267', name);
+    body.append('entry.366224613', email);
     body.append('entry.605720229', trip.value);
     form.querySelectorAll('input[name="weekend"]:checked').forEach(function (cb) {
       body.append('entry.1748126855', cb.value);

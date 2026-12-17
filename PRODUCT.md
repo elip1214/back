@@ -34,6 +34,7 @@ A one-page site that helps Eli choose between two bachelor party trips (Bourbon 
 
 - Name: "Eli's Bachelor Party". Voice: Eli's own, plain and first person ("help me choose", "Questions? Text Eli.").
 - `bachelor-party-site-brief-2.md` is the binding spec. Its copy is used word for word; no taglines, intros or extra text.
+- The intro under the title is Eli's own message (December 2026). It replaced the brief's "Two options...", "Vote at the end." and trips intro lines; keep it word for word. The link preview description still uses "Two options for the bachelor party, help me choose."
 - Ask Eli before changing anything about the design or content.
 - The look was redesigned with Eli's approval in December 2026 and is recorded in `DESIGN.md`; it replaces the brief's original visual spec. No cream or light backgrounds.
 
