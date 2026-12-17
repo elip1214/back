@@ -25,7 +25,7 @@ A one-page site that helps Eli choose between two bachelor party trips (Bourbon 
 
 - One static `index.html` with inline CSS and JS. No framework, no build step.
 - Sections in order: hero scroll animation and title, the two trips, what it costs you, vote.
-- Hero: scrolling steps through `images/frames/frame-01.jpg` to `frame-25.jpg`, then pulls back to the whole of `images/hero.png` (frame-25 is its center crop). Whole images must show uncropped on both phone and desktop. Reduced motion shows `hero.png` as a still. This was chosen by Eli after the brief, which had said `hero.png` was unused.
+- Hero: scrolling steps through `images/frames/frame-01.jpg` to `frame-25.jpg`, then pulls back to the whole of `images/hero.jpg`, a JPEG copy of `images/hero.png` (frame-25 is its center crop). Whole images must show uncropped on both phone and desktop. Reduced motion shows `hero.jpg` as a still. This was chosen by Eli after the brief, which had said `hero.png` was unused.
 - Cost estimator: city (Boston, NYC, LA, Chicago, Montreal) and month (June, July 4th) toggles; per-person line items and low–high totals from the tables in the brief.
 - Vote form posts to the Google Form with `no-cors`. Entry IDs and answer values must match the form exactly, including en dashes. Name and trip choice are required.
 - Open decision: what the site becomes after voting closes (retired, or turned into the chosen trip's info page) is undecided.
